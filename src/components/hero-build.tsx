@@ -31,20 +31,62 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
     const el = sec.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const v = vid.current;
-    let raf = 0, target = 0, blobUrl = "";
+    let raf = 0, target = 0, blobUrl = "", cancelled = false;
     let prime = () => {};
-    // Ролик грузим целиком в Blob: так перемотка не ждёт сеть и не зависит от поддержки Range у хостинга.
-    // На узком экране — лёгкая версия 720p с ключевым кадром каждые 4 кадра.
+    // Ролик грузим целиком в Blob со стримингом прогресса (--pl-p для прелоадера):
+    // прелоадер не уходит, пока видео полностью не скачалось и не декодировало первый кадр.
     if (v && video) {
       const src = innerWidth < 768 && video.small ? video.small : video.src;
-      fetch(src).then((r) => r.blob()).then((b) => { blobUrl = URL.createObjectURL(b); v.src = blobUrl; v.load(); }).catch(() => { v.src = src; v.load(); });
+      const root = document.documentElement;
+      let primed = false, signaled = false;
+      const setProgress = (p: number) => root.style.setProperty("--pl-p", Math.min(1, Math.max(0.04, p)).toFixed(3));
+      const signalReady = () => { if (signaled || cancelled) return; signaled = true; setProgress(1); dispatchEvent(new Event("hero-video-ready")); };
+      const loadFull = async () => {
+        try {
+          const res = await fetch(src);
+          if (!res.ok) throw new Error("fetch");
+          const total = Number(res.headers.get("content-length")) || 0;
+          let blob: Blob;
+          if (res.body && typeof res.body.getReader === "function") {
+            const reader = res.body.getReader();
+            const chunks: BlobPart[] = [];
+            let loaded = 0;
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done || cancelled) break;
+              if (value) {
+                chunks.push(value);
+                loaded += value.byteLength;
+                const frac = total > 0 ? loaded / total : 1 - Math.exp(-loaded / 8_000_000);
+                setProgress(0.05 + frac * 0.89);
+              }
+            }
+            if (cancelled) return;
+            blob = new Blob(chunks, { type: "video/mp4" });
+          } else {
+            blob = await res.blob();
+            if (cancelled) return;
+            setProgress(0.94);
+          }
+          blobUrl = URL.createObjectURL(blob);
+          v.src = blobUrl;
+          v.load();
+        } catch {
+          if (cancelled) return;
+          v.src = src;
+          v.load();
+        }
+      };
+      void loadFull();
       // iOS Safari не рисует кадры при перемотке, пока ролик ни разу не играл: короткий play/pause без звука «будит» декодер.
       // Если браузер запретил автозапуск, будим на первом касании или прокрутке.
-      let primed = false, signaled = false;
-      const signalReady = () => { if (signaled) return; signaled = true; dispatchEvent(new Event("hero-video-ready")); };
-      prime = () => { if (primed || !v.readyState) return; primed = true; signalReady(); v.play().then(() => { v.pause(); seek(); }).catch(() => { primed = false; }); };
+      prime = () => {
+        if (primed || cancelled || !v.readyState) return;
+        primed = true;
+        v.play().then(() => { v.pause(); seek(); }).catch(() => { primed = false; }).finally(signalReady);
+      };
       v.addEventListener("loadeddata", prime);
-      v.addEventListener("canplay", signalReady, { once: true });
+      v.addEventListener("canplaythrough", signalReady, { once: true });
       v.addEventListener("error", signalReady, { once: true });
       addEventListener("touchstart", prime, { passive: true, once: true });
       addEventListener("scroll", prime, { passive: true });
@@ -83,7 +125,7 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
     update();
     addEventListener("scroll", on, { passive: true });
     addEventListener("resize", on);
-    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); cancelAnimationFrame(loop); removeEventListener("touchstart", prime); removeEventListener("scroll", prime); if (blobUrl) URL.revokeObjectURL(blobUrl); };
+    return () => { cancelled = true; removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); cancelAnimationFrame(loop); removeEventListener("touchstart", prime); removeEventListener("scroll", prime); if (blobUrl) URL.revokeObjectURL(blobUrl); };
   }, [steps.length, video, intro]);
 
   return (

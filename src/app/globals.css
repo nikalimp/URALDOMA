@@ -136,11 +136,14 @@ h1 em, h2 em, h3 em, .display em { font-family: var(--font-serif); font-style: i
 @keyframes parallax { from { transform: translateY(-5%) scale(1.1); } to { transform: translateY(5%) scale(1.1); } }
 @keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
 
-/* Прелоадер (03-design §11): виден только при html[data-preload]; ждёт загрузку hero-видео (до 4.8 с) */
+/* Прелоадер (03-design §11): виден только при html[data-preload]; на главной ждёт полной загрузки hero-видео (--pl-p 0…1) */
 .preloader { display: none; }
+html[data-preload]:not([data-preload="out"]) { overflow: hidden; }
 html[data-preload] .preloader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--background); color: var(--foreground); opacity: 1; visibility: visible; transition: opacity .5s cubic-bezier(.65,0,.35,1), visibility .5s cubic-bezier(.65,0,.35,1); }
 html[data-preload="out"] .preloader { opacity: 0; visibility: hidden; pointer-events: none; }
-html[data-preload] .preloader-fill { clip-path: inset(0 100% 0 0); animation: preloader-fill 2.2s cubic-bezier(.65,0,.35,1) .15s forwards; }
+html[data-preload=""] .preloader-fill { clip-path: inset(0 100% 0 0); animation: preloader-fill 2.2s cubic-bezier(.65,0,.35,1) .15s forwards; }
+html[data-preload="video"] .preloader-fill { clip-path: inset(0 calc((1 - var(--pl-p, 0)) * 100%) 0 0); transition: clip-path .22s linear; }
+html[data-preload="out"] .preloader-fill { clip-path: inset(0 0 0 0); }
 @keyframes preloader-fill { to { clip-path: inset(0 0 0 0); } }
 
 /* Заливка текста по скроллу: слова, до которых не дошла прокрутка, полупрозрачные */
