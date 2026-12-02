@@ -170,6 +170,10 @@
   "bathroom-waterproofing": {
    "tg": "https://t.me/uraldomaekb/51",
    "max": "off"
+  },
+  "wall-finishing-cost": {
+   "tg": "https://t.me/uraldomaekb/52",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -216,6 +220,7 @@
   "48": "9c2a2a17e26a",
   "49": "fc49d7db8ad4",
   "50": "aea363d73283",
-  "51": "0a34f4f6efeb"
+  "51": "0a34f4f6efeb",
+  "52": "42544e1156df"
  }
 }
