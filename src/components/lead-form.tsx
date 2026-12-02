@@ -86,7 +86,7 @@ export function LeadForm({ tone = "light", variant = "stack", source, extra, wit
       )}
       <label className={cn(line ? "caps flex flex-col gap-4 md:col-span-9" : "text-small flex flex-col gap-1", hint)}>
         {line ? "Ваш телефон" : "Телефон"}
-        <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" placeholder="+7 ___ ___-__-__" pattern="[0-9+()\- ]{10,20}" className={cn(field, line && "t-title min-h-0 py-0 pb-4 normal-case tracking-normal placeholder:opacity-30")} />
+        <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" placeholder="+7 ___ ___-__-__" className={cn(field, line && "t-title min-h-0 py-0 pb-4 normal-case tracking-normal placeholder:opacity-30")} />
       </label>
       {/* Ловушка для ботов: людям не видна */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />

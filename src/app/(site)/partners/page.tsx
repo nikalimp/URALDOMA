@@ -8,11 +8,8 @@ import { FaqList } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbs, faqSchema, graph, orgId } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
-import { formatRub } from "@/content/tariffs";
 
 export const metadata = pageMeta({ title: P.metaTitle, description: P.metaDescription, path: "/partners/" });
-
-const range = (from: number, to: number) => (to === Infinity ? `свыше ${formatRub(from)}` : `${formatRub(from)} – ${formatRub(to)}`);
 
 export default function Partners() {
   return (
@@ -36,13 +33,8 @@ export default function Partners() {
       </Section>
       <Section>
         <Container>
-          <SectionHead n="03" label="Шкала" title={<>Ставка растёт <em>послойно</em></>} aside="Каждая часть суммы договора считается по своей ставке — как прогрессивный налог, а не вся сумма по верхнему порогу." />
-          <table className="text-body w-full border-t border-border text-left">
-            <caption className="sr-only">Ставки вознаграждения по слоям суммы договора</caption>
-            <thead><tr className="label-mono text-muted-foreground"><th scope="col" className="py-4 font-normal">Слой суммы договора</th><th scope="col" className="py-4 font-normal">Ставка</th></tr></thead>
-            <tbody>{P.layers.map((l) => <tr key={l.from} className="border-t border-border/15"><td className="py-4">{range(l.from, l.to)}</td><td className="py-4 font-medium">{Math.round(l.rate * 100)}%</td></tr>)}</tbody>
-          </table>
-          <div className="mt-12"><PartnerCalc /></div>
+          <SectionHead n="03" label="Ставка" title={<>Простые <em>10%</em> с каждого договора</>} aside="Фиксированная ставка на любую сумму — без слоёв, порогов и ограничений по максимуму." />
+          <PartnerCalc />
         </Container>
       </Section>
       <Section>
