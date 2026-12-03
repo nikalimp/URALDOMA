@@ -10,6 +10,7 @@ import { PriceExamples } from "@/components/price-examples";
 import { CaseCard } from "@/components/case-card";
 import { FaqList } from "@/components/faq";
 import { CtaSection } from "@/components/cta";
+import { LeadMagnetSection } from "@/components/lead-magnet";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbs, complexServiceSchema, faqSchema, graph } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
@@ -160,6 +161,7 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
           </Grid>
         </Container>
       </Section>
+      <LeadMagnetSection source={`complex:${c.slug}`} defaultDoc="priemka" />
       <CtaSection source={`complex:${c.slug}`} />
     </>
   );

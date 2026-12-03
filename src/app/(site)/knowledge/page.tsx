@@ -7,6 +7,7 @@ import { getPosts } from "@/lib/posts";
 import { Container, Grid, Section, SectionHead, H2, linkArrow } from "@/components/container";
 import { PageHead } from "@/components/page-head";
 import { CtaSection } from "@/components/cta";
+import { LeadMagnetSection } from "@/components/lead-magnet";
 import { JsonLd } from "@/components/json-ld";
 import { graph, itemList } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
@@ -118,6 +119,7 @@ export default function KnowledgePage() {
         </Container>
       </Section>
 
+      <LeadMagnetSection source="knowledge:hub" defaultDoc="smeta" />
       <CtaSection source="knowledge:hub" />
     </>
   );

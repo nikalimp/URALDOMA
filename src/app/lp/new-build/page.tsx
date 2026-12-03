@@ -11,6 +11,7 @@ import { Img } from "@/components/photo";
 import { QuickLeadCard } from "@/components/quick-lead";
 import { CaseCard } from "@/components/case-card";
 import { TariffTable } from "@/components/tariff-table";
+import { LeadMagnetSection } from "@/components/lead-magnet";
 import { CtaSection } from "@/components/cta";
 import { pageMeta } from "@/lib/meta";
 
@@ -123,6 +124,9 @@ export default function NewBuildLanding() {
             </div>
           </Container>
         </Section>
+
+        {/* 4.5. Лид-магнит: оба PDF-гайда за телефон для тех, кто ещё не готов к замеру */}
+        <LeadMagnetSection source="lp-new-build" defaultDoc="smeta" />
 
         {/* 5. Отзывы и гарантии в договоре */}
         <Section>

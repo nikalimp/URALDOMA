@@ -8,6 +8,7 @@ import { services } from "@/content/services";
 import { Container, Grid, Section, Label } from "@/components/container";
 import { Crumbs } from "@/components/crumbs";
 import { CtaSection } from "@/components/cta";
+import { LeadMagnetSection } from "@/components/lead-magnet";
 import { JsonLd } from "@/components/json-ld";
 import { articleSchema, breadcrumbs, graph } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
@@ -86,6 +87,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </Container>
         </Section>
       )}
+      <LeadMagnetSection source={`article:${p.slug}`} defaultDoc="smeta" />
       <CtaSection source={`article:${p.slug}`} />
     </>
   );

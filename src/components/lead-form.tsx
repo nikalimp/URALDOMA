@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { site } from "@/content/site";
+import { leadMagnets } from "@/content/lead-magnets";
 import { cn } from "@/lib/utils";
 
 // Форма заявки: POST /api/lead.php (Telegram + почта, public/api/lead.php). Цель Метрики — "lead".
@@ -72,6 +73,23 @@ export function LeadForm({ tone = "light", variant = "stack", source, extra, wit
       <div role="status" className={cn("border-t pt-6", dark ? "border-panel-line text-panel-foreground" : "border-foreground", className)}>
         <p className="t-lead">Заявка отправлена</p>
         <p className={cn("mt-2", hint)}>Перезвоним в рабочее время. Если срочно — звоните: <a href={`tel:${site.contacts.phone}`} className="underline underline-offset-4">{site.contacts.phoneDisplay}</a>.</p>
+        <div className={cn("mt-5 border-t pt-4", dark ? "border-panel-line" : "border-border")}>
+          <p className="caps text-brand">Полезные PDF-гайды для вас</p>
+          <div className="mt-3 flex flex-col gap-2">
+            {leadMagnets.map((doc) => (
+              <a
+                key={doc.id}
+                href={doc.href}
+                target="_blank"
+                rel="noopener"
+                className={cn("text-small inline-flex items-center justify-between gap-3 border-b py-2 font-medium transition-colors hover:text-brand", dark ? "border-panel-line text-panel-foreground" : "border-border text-foreground")}
+              >
+                <span>{doc.shortTitle}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
