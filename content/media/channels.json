@@ -174,6 +174,10 @@
   "wall-finishing-cost": {
    "tg": "https://t.me/uraldomaekb/52",
    "max": "off"
+  },
+  "toilet-installation": {
+   "tg": "https://t.me/uraldomaekb/53",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -221,6 +225,7 @@
   "49": "fc49d7db8ad4",
   "50": "aea363d73283",
   "51": "0a34f4f6efeb",
-  "52": "42544e1156df"
+  "52": "42544e1156df",
+  "53": "eec55991dc00"
  }
 }
