@@ -1,0 +1,69 @@
+{
+ "host": "avenco.ru",
+ "date": "2026-12-05",
+ "url": "https://avenco.ru/",
+ "title": "АВЕНКО — премиальный ремонт квартир в Москве | Постоянная команда, 247 объектов",
+ "description": "Ремонт квартир под ключ в Москве. Постоянная команда без субподрядчиков, технологические карты на каждый этап, приложение для контроля хода работ. 247 завершённых объектов.",
+ "h1": "Квартира, в которой вам всегда комфортно",
+ "channels": [
+  "Telegram",
+  "Max"
+ ],
+ "counters": [
+  "Яндекс Метрика",
+  "Google Analytics"
+ ],
+ "widgets": [
+  "Квиз/калькулятор"
+ ],
+ "schema": [],
+ "llms": false,
+ "generator": "Tilda",
+ "sitemap": true,
+ "pagesCount": 8,
+ "fresh90": 0,
+ "sections": [
+  [
+   "/",
+   1
+  ],
+  [
+   "/page12375616.html",
+   1
+  ],
+  [
+   "/page71316329.html",
+   1
+  ],
+  [
+   "/texcart",
+   1
+  ],
+  [
+   "/foto",
+   1
+  ],
+  [
+   "/interior-design",
+   1
+  ],
+  [
+   "/projects",
+   1
+  ],
+  [
+   "/offer",
+   1
+  ]
+ ],
+ "pages": [
+  "https://avenco.ru/",
+  "https://avenco.ru/page12375616.html",
+  "https://avenco.ru/page71316329.html",
+  "https://avenco.ru/texcart",
+  "https://avenco.ru/foto",
+  "https://avenco.ru/interior-design",
+  "https://avenco.ru/projects",
+  "https://avenco.ru/offer"
+ ]
+}

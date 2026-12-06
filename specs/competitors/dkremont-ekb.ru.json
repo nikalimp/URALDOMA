@@ -1,0 +1,47 @@
+{
+ "host": "dkremont-ekb.ru",
+ "date": "2026-12-05",
+ "url": "https://dkremont-ekb.ru/",
+ "title": "Студия ремонта Дмитрия Кирова",
+ "description": "РЕМОНТ КВАРТИР ПОД КЛЮЧ ОТ 15 000₽! Все ваши заботы о ремонте берем на себя — от закупа до уборки. Вывоз мусора и клининг в подарок!",
+ "h1": "РЕМОНТ КВАРТИР ПОД КЛЮЧ ОТ 30000₽",
+ "channels": [
+  "Telegram",
+  "VK",
+  "WhatsApp"
+ ],
+ "counters": [
+  "Яндекс Метрика"
+ ],
+ "widgets": [
+  "Jivo",
+  "Квиз/калькулятор",
+  "Отзывы",
+  "Цены на сайте"
+ ],
+ "schema": [],
+ "llms": false,
+ "generator": "Tilda",
+ "sitemap": true,
+ "pagesCount": 3,
+ "fresh90": 0,
+ "sections": [
+  [
+   "/",
+   1
+  ],
+  [
+   "/politics",
+   1
+  ],
+  [
+   "/approval",
+   1
+  ]
+ ],
+ "pages": [
+  "https://www.dkremont-ekb.ru/",
+  "https://www.dkremont-ekb.ru/politics",
+  "https://www.dkremont-ekb.ru/approval"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "project": "URALDOMA",
+  "site": "https://uraldoma.ru/",
+  "period": [
+    "2026-11-05",
+    "2026-12-02"
+  ],
+  "kpi": [
+    {
+      "label": "Клики GSC (28д)",
+      "value": "131",
+      "note": "Google Search Console"
+    },
+    {
+      "label": "Показы GSC (28д)",
+      "value": "7373",
+      "note": "позиция 15.7"
+    },
+    {
+      "label": "Лиды (Метрика)",
+      "value": "30",
+      "note": "bySource totals[0] / нет данных"
+    },
+    {
+      "label": "GEO",
+      "value": "—",
+      "note": "замер не выполнялся"
+    }
+  ],
+  "source": {
+    "gsc": "URALDOMA/specs/reports/gsc/2026-12-05.json",
+    "yandex": "URALDOMA/specs/reports/yandex/2026-12-05.json"
+  },
+  "note": "Боевой домен uraldoma.ru. Яндекс.Вебмастер: HOST_NOT_LOADED. В Метрике есть цели/лиды (нужна сверка по источникам)."
+}
