@@ -178,6 +178,10 @@
   "toilet-installation": {
    "tg": "https://t.me/uraldomaekb/53",
    "max": "off"
+  },
+  "kitchen-renovation-estimate": {
+   "tg": "https://t.me/uraldomaekb/54",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -226,6 +230,7 @@
   "50": "aea363d73283",
   "51": "0a34f4f6efeb",
   "52": "42544e1156df",
-  "53": "eec55991dc00"
+  "53": "eec55991dc00",
+  "54": "d7718837606f"
  }
 }
