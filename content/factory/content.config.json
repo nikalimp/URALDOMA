@@ -114,7 +114,8 @@
     "telegram": "@uraldomaekb",
     "telegram_public": "https://t.me/s/uraldomaekb",
     "max": null,
-    "enabled": true
+    "enabled": true,
+    "bot": "@nikalimpbot"
   },
   "notify": "telegram_bot",
   "analytics": {
