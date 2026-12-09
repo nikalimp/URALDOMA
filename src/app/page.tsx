@@ -7,7 +7,7 @@ import { tariffs, formatRub } from "@/content/tariffs";
 import { cases } from "@/content/cases";
 import { pic, picsOf } from "@/content/photos";
 import { Header } from "@/components/header";
-import { Container, Grid, Section, SectionHead, linkArrow, btnPrimary, btnOutline } from "@/components/container";
+import { Container, Grid, Section, SectionHead, linkArrow, btnPrimary, btnOutline, btnOnPhoto } from "@/components/container";
 import { FaqList } from "@/components/faq";
 import { CtaSection } from "@/components/cta";
 import { Img } from "@/components/photo";
@@ -47,11 +47,12 @@ const assembly = {
     { points: "0,860 1090,860 1090,1080 0,1080", from: 0.74, to: 0.9, dy: 3 }, // стол и стулья
   ],
 };
-// Шаги поверх обложки — под ролик: отделка, встроенная кухня, мебель (решение Ника 12.11.2026: коротко и по-человечески)
+// Компактные этапы поверх обложки — синхронизированы с 4 стадиями ролика (от белой коробки до сдачи под ключ)
 const buildSteps = [
-  { n: "01", title: "Сначала — основа", text: "Стены, свет, пол." },
-  { n: "02", title: "Потом — уют", text: "Кухня, детали, ключи — ваши." },
-  { n: "03", title: "А вечером — дома", text: "Тёплый свет и ваше место." },
+  { n: "01", title: "Замер и смета", text: "Бесплатный замер за 30 минут. Фиксируем цену и сроки в договоре." },
+  { n: "02", title: "Отделка и инженерия", text: "Стены, паркет, свет и скрытые двери по проекту. Фотоотчёты дважды в неделю." },
+  { n: "03", title: "Мебель и комплектация", text: "Кухня, техника и диван по закупочным ценам с авторским надзором." },
+  { n: "04", title: "Сдача под ключ", text: "Заезжаете в готовую квартиру. Гарантия 2 года на все работы." },
 ];
 // Лента объектов: разные дома подряд, а не три «Гаринских» подряд
 const railOrder = ["trinity-14", "obraztsovo", "radishcheva-31", "zapovednik", "garinsky", "clover-park", "garinsky-21", "cosmotheca", "garinsky-20", "boycut"];
@@ -67,15 +68,25 @@ export default function Home() {
     <>
       <Header />
       <main id="main" className="flex-1">
-        {/* 1. Обложка: стройка по скроллу — кадр на весь экран, ролик от бетона до готовой кухни, поверх H1 и шаги (03-design §13) */}
-        <HeroBuild photo={hero} video={site.heroVideo.src ? { ...site.heroVideo, alt: "Светлая гостиная с кухней после ремонта под ключ — визуализация" } : undefined} assembly={assembly} steps={buildSteps} intro={0.25}>
-          <p className="caps text-on-photo/80">Ремонт квартир · Екатеринбург · с 2016 года</p>
-          <h1 className="t-title mt-6 max-w-[16ch]">
-            {h1a} <em>{h1b}</em>
-          </h1>
-          <div className="mt-8 grid gap-y-6 md:grid-cols-12 md:items-end md:gap-x-gutter">
-            <p className="t-lead text-on-photo/90 md:col-span-6">От {formatRub(from)} за м². {home.lead}</p>
-            
+        {/* 1. Обложка: стройка по скроллу — статичный компактный H1 + оффер + CTA, сверху меняется строка текущего этапа */}
+        <HeroBuild photo={hero} video={site.heroVideo.src ? { ...site.heroVideo, alt: "Светлая гостиная с кухней после ремонта под ключ — визуализация" } : undefined} assembly={assembly} steps={buildSteps}>
+          <div className="grid gap-y-5 md:grid-cols-12 md:items-end md:gap-x-gutter">
+            <div className="md:col-span-7">
+              <h1 className="t-statement max-w-[18ch]">
+                {h1a} <em>{h1b}</em>
+              </h1>
+              <p className="mt-3 text-small text-on-photo/85 md:text-body">
+                От {formatRub(from)} за м² · {home.lead}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 md:col-span-5 md:justify-end">
+              <a href="#lead" data-goal="hero_lead" className={btnOnPhoto}>
+                Рассчитать смету <span aria-hidden="true">→</span>
+              </a>
+              <Link href="/prices/#calculator" data-goal="calc" className="inline-flex min-h-[52px] items-center border-b border-on-photo/40 px-1 text-small font-medium text-on-photo transition-colors hover:border-on-photo">
+                Калькулятор
+              </Link>
+            </div>
           </div>
         </HeroBuild>
 

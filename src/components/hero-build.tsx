@@ -25,9 +25,10 @@ const maskUrl = (points: string) =>
 export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12, children }: { photo: Pic; video?: { src: string; small?: string; poster: string; end: string; alt: string }; frames?: BuildFrame[]; assembly?: { base: BuildFrame; final: BuildFrame; parts: BuildPart[] }; steps: BuildStep[]; intro?: number; children: React.ReactNode }) {
   const sec = useRef<HTMLElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
-  const [step, setStep] = useState(0); // 0 — H1, 1…N — шаги
+  const [step, setStep] = useState(0); // 0…steps.length-1 — активный этап ролика
 
   useEffect(() => {
+    void intro;
     const el = sec.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const v = vid.current;
@@ -116,8 +117,9 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
       el.style.setProperty("--q", Math.min(1, Math.max(0, (p - 0.12) / 0.8)).toFixed(3));
       target = p;
       seek();
-      // intro — доля прокрутки под H1, остаток делится поровну между шагами
-      setStep(p < intro ? 0 : Math.min(steps.length, 1 + Math.floor(((p - intro) / (1 - intro)) * steps.length)));
+      // Делим прокрутку между этапами ролика (0…steps.length-1)
+      const count = Math.max(1, steps.length);
+      setStep(Math.min(count - 1, Math.floor(p * count)));
     };
     const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
     el.style.setProperty("--p", "0");
@@ -167,24 +169,29 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
         ) : (
           <div className="hero-build-photo absolute inset-0"><Img p={photo} eager wide sizes="100vw" /></div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/70 via-scrim/10 to-scrim/0" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/20 to-scrim/0" aria-hidden="true" />
 
-        <Container className="absolute inset-x-0 bottom-0 pb-20 text-on-photo md:pb-14">
-          <div className="relative min-h-[46svh] md:min-h-[52svh]">
-            <div className={`build-layer ${step === 0 ? "is-on" : ""}`}>{children}</div>
-            {steps.map((s, i) => (
-              <div key={s.n} className={`build-layer ${step === i + 1 ? "is-on" : ""}`}>
-                <p className="caps text-on-photo/80">{s.n} / {String(steps.length).padStart(2, "0")}</p>
-                <h2 className="t-title mt-6 max-w-[14ch]">{s.title}</h2>
-                <p className="t-lead mt-6 max-w-[36ch] text-on-photo/90">{s.text}</p>
-              </div>
-            ))}
-          </div>
+        <Container className="absolute inset-x-0 bottom-0 pb-16 text-on-photo md:pb-10">
+          {/* Компактная динамическая строка текущего этапа ролика */}
+          {steps.length > 0 && (
+            <div className="relative mb-4 min-h-[2.75rem] border-b border-on-photo/20 pb-3 md:mb-5 md:min-h-[1.75rem]" aria-live="polite">
+              {steps.map((s, i) => (
+                <div key={s.n} className={`build-layer flex flex-col gap-1 md:flex-row md:items-baseline md:gap-4 ${step === i ? "is-on" : ""}`}>
+                  <p className="caps shrink-0 text-on-photo/75">
+                    {s.n} / {String(steps.length).padStart(2, "0")} · {s.title}
+                  </p>
+                  <p className="text-small text-on-photo/90">{s.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          {/* Статичный компактный блок: H1, оффер и CTA всегда видны при скролле */}
+          <div>{children}</div>
         </Container>
-        {/* Шкала прогресса: четыре деления — обложка и три шага */}
+        {/* Шкала прогресса по этапам ролика */}
         <ol aria-hidden="true" className="absolute top-[88px] right-[var(--page-pad-mobile)] flex gap-2 md:top-[104px] md:right-[var(--page-pad)]">
-          {[0, ...steps.map((_, i) => i + 1)].map((k) => (
-            <li key={k} className={`h-[2px] w-8 transition-colors duration-500 md:w-12 ${k <= step ? "bg-on-photo" : "bg-on-photo/30"}`} />
+          {steps.map((s, k) => (
+            <li key={s.n} className={`h-[2px] w-8 transition-colors duration-500 md:w-12 ${k <= step ? "bg-on-photo" : "bg-on-photo/30"}`} />
           ))}
         </ol>
       </div>
