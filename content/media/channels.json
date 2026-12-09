@@ -186,6 +186,10 @@
   "painting-over-wallpaper": {
    "tg": "https://t.me/uraldomaekb/55",
    "max": "off"
+  },
+  "hidden-vs-classic-doors": {
+   "tg": "https://t.me/uraldomaekb/56",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -236,6 +240,7 @@
   "52": "42544e1156df",
   "53": "eec55991dc00",
   "54": "d7718837606f",
-  "55": "02fcab0b2038"
+  "55": "02fcab0b2038",
+  "56": "ccaf799b6ff4"
  }
 }
