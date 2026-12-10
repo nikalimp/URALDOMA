@@ -190,6 +190,10 @@
   "hidden-vs-classic-doors": {
    "tg": "https://t.me/uraldomaekb/56",
    "max": "off"
+  },
+  "renovation-without-design-project-risks": {
+   "tg": "https://t.me/uraldomaekb/57",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -241,6 +245,7 @@
   "53": "eec55991dc00",
   "54": "d7718837606f",
   "55": "02fcab0b2038",
-  "56": "ccaf799b6ff4"
+  "56": "ccaf799b6ff4",
+  "57": "beffee54ba25"
  }
 }
