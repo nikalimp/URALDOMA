@@ -47,13 +47,6 @@ const assembly = {
     { points: "0,860 1090,860 1090,1080 0,1080", from: 0.74, to: 0.9, dy: 3 }, // стол и стулья
   ],
 };
-// Компактные этапы поверх обложки — синхронизированы с 4 стадиями ролика (от белой коробки до сдачи под ключ)
-const buildSteps = [
-  { n: "01", title: "Замер и смета", text: "Бесплатный замер за 30 минут. Фиксируем цену и сроки в договоре." },
-  { n: "02", title: "Отделка и инженерия", text: "Стены, паркет, свет и скрытые двери по проекту. Фотоотчёты дважды в неделю." },
-  { n: "03", title: "Мебель и комплектация", text: "Кухня, техника и диван по закупочным ценам с авторским надзором." },
-  { n: "04", title: "Сдача под ключ", text: "Заезжаете в готовую квартиру. Гарантия 2 года на все работы." },
-];
 // Лента объектов: разные дома подряд, а не три «Гаринских» подряд
 const railOrder = ["trinity-14", "obraztsovo", "radishcheva-31", "zapovednik", "garinsky", "clover-park", "garinsky-21", "cosmotheca", "garinsky-20", "boycut"];
 const order = ["turnkey-renovation", "interior-design", "designer-renovation", "kitchen-renovation", "bathroom-renovation", "new-build-renovation", "major-renovation", "redevelopment", "furnishing"];
@@ -68,8 +61,8 @@ export default function Home() {
     <>
       <Header />
       <main id="main" className="flex-1">
-        {/* 1. Обложка: стройка по скроллу — статичный компактный H1 + оффер + CTA, сверху меняется строка текущего этапа */}
-        <HeroBuild photo={hero} video={site.heroVideo.src ? { ...site.heroVideo, alt: "Светлая гостиная с кухней после ремонта под ключ — визуализация" } : undefined} assembly={assembly} steps={buildSteps}>
+        {/* 1. Обложка: стройка по скроллу — статичный H1 + оффер + CTA, без строки этапов (решение Ника 10.12.2026) */}
+        <HeroBuild photo={hero} video={site.heroVideo.src ? { ...site.heroVideo, alt: "Светлая гостиная с кухней после ремонта под ключ — визуализация" } : undefined} assembly={assembly} steps={[]}>
           <div className="grid gap-y-5 md:grid-cols-12 md:items-end md:gap-x-gutter">
             <div className="md:col-span-7">
               <h1 className="t-statement max-w-[18ch]">
