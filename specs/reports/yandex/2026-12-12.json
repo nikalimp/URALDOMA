@@ -1,0 +1,3212 @@
+{
+ "host": "uraldoma.ru",
+ "generated": "2026-12-12T19:24:05.985Z",
+ "period": [
+  "2026-11-14",
+  "2026-12-11"
+ ],
+ "webmaster": {
+  "host": "https://uraldoma.ru/",
+  "sitemapAdded": null,
+  "verified": true,
+  "candidates": [
+   "https://uraldoma.ru/ verified=true"
+  ],
+  "summary": {
+   "error": "404 https://api.webmaster.yandex.net/v4/user/120314602/hosts/https%3Auraldoma.ru%3A443/summary: {\"host_id\":null,\"error_message\":\"Host \\\"https:uraldoma.ru:443\\\" is not loaded in Ya.Webmaster yet\",\"error_code\":\"HOST_NOT_LOADED\"}"
+  },
+  "queries": {
+   "error": "404 https://api.webmaster.yandex.net/v4/user/120314602/hosts/https%3Auraldoma.ru%3A443/search-queries/popular: {\"host_id\":null,\"error_message\":\"Host \\\"https:uraldoma.ru:443\\\" is not loaded in Ya.Webmaster yet\",\"error_code\":\"HOST_NOT_LOADED\"}"
+  },
+  "history": {
+   "error": "404 https://api.webmaster.yandex.net/v4/user/120314602/hosts/https%3Auraldoma.ru%3A443/search-queries/all/history: {\"host_id\":null,\"error_message\":\"Host \\\"https:uraldoma.ru:443\\\" is not loaded in Ya.Webmaster yet\",\"error_code\":\"HOST_NOT_LOADED\"}"
+  },
+  "indexing": {
+   "error": "404 https://api.webmaster.yandex.net/v4/user/120314602/hosts/https%3Auraldoma.ru%3A443/indexing/history: {\"host_id\":null,\"error_message\":\"Host \\\"https:uraldoma.ru:443\\\" is not loaded in Ya.Webmaster yet\",\"error_code\":\"HOST_NOT_LOADED\"}"
+  },
+  "inSearch": {
+   "error": "404 https://api.webmaster.yandex.net/v4/user/120314602/hosts/https%3Auraldoma.ru%3A443/search-urls/in-search/history: {\"host_id\":null,\"error_message\":\"Host \\\"https:uraldoma.ru:443\\\" is not loaded in Ya.Webmaster yet\",\"error_code\":\"HOST_NOT_LOADED\"}"
+  },
+  "sitemaps": {
+   "sitemaps": [
+    {
+     "sitemap_id": "7be98dfd-8ce5-38b8-bf32-e325f4fe74a5",
+     "sitemap_url": "https://uraldoma.ru/sitemap-feeds.xml",
+     "last_access_date": "2026-10-10T04:10:53.000+03:00",
+     "errors_count": 0,
+     "urls_count": 2,
+     "children_count": 2,
+     "sources": [
+      "ROBOTS_TXT"
+     ],
+     "sitemap_type": "INDEX_SITEMAP"
+    },
+    {
+     "sitemap_id": "5fb9c827-567c-3220-89e6-32fef197e276",
+     "sitemap_url": "https://uraldoma.ru/sitemap-store.xml",
+     "last_access_date": "2026-10-06T20:11:28.000+03:00",
+     "errors_count": 0,
+     "urls_count": 10,
+     "children_count": 0,
+     "sources": [
+      "ROBOTS_TXT"
+     ],
+     "sitemap_type": "SITEMAP"
+    },
+    {
+     "sitemap_id": "74704d1c-2198-3ea0-9c52-5eb50e688ba3",
+     "sitemap_url": "https://uraldoma.ru/sitemap.xml",
+     "last_access_date": "2026-10-09T12:42:50.000+03:00",
+     "errors_count": 0,
+     "urls_count": 42,
+     "children_count": 0,
+     "sources": [
+      "ROBOTS_TXT"
+     ],
+     "sitemap_type": "SITEMAP"
+    }
+   ]
+  },
+  "diagnostics": {
+   "problems": {
+    "URL_ALERT_4XX": {
+     "severity": "RECOMMENDATION",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "TOO_MANY_DOMAINS_ON_SEARCH": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "ERRORS_IN_SITEMAPS": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "URL_ALERT_5XX": {
+     "severity": "CRITICAL",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "VIDEOHOST_OFFER_FAILED": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "NO_SITEMAPS": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "MAIN_MIRROR_IS_NOT_HTTPS": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "THREATS": {
+     "severity": "FATAL",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "INSIGNIFICANT_CGI_PARAMETER": {
+     "severity": "RECOMMENDATION",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "MAIN_PAGE_REDIRECTS": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "FAVICON_PROBLEM": {
+     "severity": "RECOMMENDATION",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "SOFT_404": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "DOCUMENTS_MISSING_DESCRIPTION": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "NOT_IN_SPRAV": {
+     "severity": "RECOMMENDATION",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "BIG_FAVICON_ABSENT": {
+     "severity": "RECOMMENDATION",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "ERROR_IN_ROBOTS_TXT": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "NO_METRIKA_COUNTER_BINDING": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": "2026-12-03T09:21:39.231+03:00"
+    },
+    "CONNECT_FAILED": {
+     "severity": "FATAL",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "NO_ROBOTS_TXT": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "DOCUMENTS_MISSING_TITLE": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "FAVICON_ERROR": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "NOT_MOBILE_FRIENDLY": {
+     "severity": "RECOMMENDATION",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "SLOW_AVG_RESPONSE_TIME": {
+     "severity": "CRITICAL",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "DISALLOWED_IN_ROBOTS": {
+     "severity": "FATAL",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "NO_REGIONS": {
+     "severity": "RECOMMENDATION",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "DUPLICATE_CONTENT_ATTRS": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "DNS_ERROR": {
+     "severity": "FATAL",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "NO_METRIKA_COUNTER_CRAWL_ENABLED": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "PRESENT",
+     "last_state_update": "2026-12-12T22:05:32.700+03:00"
+    },
+    "VIDEOHOST_OFFER_NEED_PAPER": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "MAIN_PAGE_ERROR": {
+     "severity": "FATAL",
+     "state": "NOT_APPLICABLE",
+     "last_state_update": null
+    },
+    "DUPLICATE_PAGES": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    },
+    "NO_SITEMAP_MODIFICATIONS": {
+     "severity": "POSSIBLE_PROBLEM",
+     "state": "ABSENT",
+     "last_state_update": null
+    }
+   }
+  }
+ },
+ "metrika": {
+  "counter": {
+   "id": 112779075,
+   "site": "uraldoma.ru",
+   "status": "Active"
+  },
+  "metrics": [
+   "ym:s:visits",
+   "ym:s:users",
+   "ym:s:bounceRate",
+   "ym:s:avgVisitDurationSeconds"
+  ],
+  "sources": {
+   "totals": [
+    949,
+    837,
+    43.73024236,
+    45.18018967
+   ],
+   "rows": [
+    {
+     "key": "Ad traffic",
+     "values": [
+      398,
+      363,
+      30.65326633,
+      46.93718593
+     ]
+    },
+    {
+     "key": "Direct traffic",
+     "values": [
+      390,
+      338,
+      67.17948718,
+      39.62051282
+     ]
+    },
+    {
+     "key": "Search engine traffic",
+     "values": [
+      140,
+      129,
+      17.85714286,
+      59.84285714
+     ]
+    },
+    {
+     "key": "Social network traffic",
+     "values": [
+      9,
+      7,
+      44.44444444,
+      12.77777778
+     ]
+    },
+    {
+     "key": "Internal traffic",
+     "values": [
+      6,
+      4,
+      16.66666667,
+      12.66666667
+     ]
+    },
+    {
+     "key": "Link traffic",
+     "values": [
+      6,
+      6,
+      16.66666667,
+      29
+     ]
+    }
+   ]
+  },
+  "referers": {
+   "totals": [
+    496,
+    440,
+    21.57258065,
+    51.36491935
+   ],
+   "rows": [
+    {
+     "key": "yandex.ru",
+     "values": [
+      292,
+      260,
+      22.94520548,
+      47.53767123
+     ]
+    },
+    {
+     "key": "google.com",
+     "values": [
+      122,
+      113,
+      18.85245902,
+      57.10655738
+     ]
+    },
+    {
+     "key": "ya.ru",
+     "values": [
+      40,
+      37,
+      15,
+      64.325
+     ]
+    },
+    {
+     "key": "partprice.ru",
+     "values": [
+      6,
+      6,
+      33.33333333,
+      10
+     ]
+    },
+    {
+     "key": "services.top10deals.ru",
+     "values": [
+      6,
+      5,
+      16.66666667,
+      34.16666667
+     ]
+    },
+    {
+     "key": "uraldoma.ru",
+     "values": [
+      6,
+      4,
+      16.66666667,
+      12.66666667
+     ]
+    },
+    {
+     "key": "l.instagram.com",
+     "values": [
+      5,
+      3,
+      80,
+      3.8
+     ]
+    },
+    {
+     "key": "yandex.by",
+     "values": [
+      5,
+      3,
+      20,
+      103.2
+     ]
+    },
+    {
+     "key": "facebook.com",
+     "values": [
+      3,
+      3,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "spros.work",
+     "values": [
+      2,
+      2,
+      0,
+      44
+     ]
+    },
+    {
+     "key": "yandex.kz",
+     "values": [
+      2,
+      2,
+      50,
+      10
+     ]
+    },
+    {
+     "key": "alice.yandex.ru",
+     "values": [
+      1,
+      1,
+      0,
+      69
+     ]
+    },
+    {
+     "key": "chatgpt.com",
+     "values": [
+      1,
+      1,
+      0,
+      57
+     ]
+    },
+    {
+     "key": "crm.it-inter.ru",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "google.ru",
+     "values": [
+      1,
+      1,
+      0,
+      821
+     ]
+    },
+    {
+     "key": "iframe-yang.yandex",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "m.facebook.com",
+     "values": [
+      1,
+      1,
+      0,
+      51
+     ]
+    },
+    {
+     "key": "nikalimp.ru",
+     "values": [
+      1,
+      1,
+      0,
+      14
+     ]
+    }
+   ]
+  },
+  "ai": [
+   {
+    "key": "ya.ru",
+    "values": [
+     40,
+     37,
+     15,
+     64.325
+    ]
+   },
+   {
+    "key": "alice.yandex.ru",
+    "values": [
+     1,
+     1,
+     0,
+     69
+    ]
+   },
+   {
+    "key": "chatgpt.com",
+    "values": [
+     1,
+     1,
+     0,
+     57
+    ]
+   }
+  ],
+  "landing": {
+   "totals": [
+    962,
+    843,
+    44.49064449,
+    44.56964657
+   ],
+   "rows": [
+    {
+     "key": "/lp/new-build/",
+     "values": [
+      335,
+      301,
+      22.3880597,
+      54.66865672
+     ]
+    },
+    {
+     "key": "/",
+     "values": [
+      294,
+      243,
+      59.86394558,
+      50.7414966
+     ]
+    },
+    {
+     "key": "/glossary/k2-k3-k4/",
+     "values": [
+      28,
+      26,
+      21.42857143,
+      84.67857143
+     ]
+    },
+    {
+     "key": "/prices/",
+     "values": [
+      26,
+      24,
+      50,
+      22.46153846
+     ]
+    },
+    {
+     "key": "/about/",
+     "values": [
+      25,
+      25,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/contacts/",
+     "values": [
+      22,
+      22,
+      86.36363636,
+      1.27272727
+     ]
+    },
+    {
+     "key": "/articles/redevelopment-approval-yekaterinburg/",
+     "values": [
+      19,
+      16,
+      15.78947368,
+      29
+     ]
+    },
+    {
+     "key": "/portfolio/",
+     "values": [
+      15,
+      15,
+      46.66666667,
+      22.46666667
+     ]
+    },
+    {
+     "key": "/services/major-renovation/",
+     "values": [
+      7,
+      7,
+      42.85714286,
+      4.71428571
+     ]
+    },
+    {
+     "key": "/articles/apartment-renovation-cost-yekaterinburg/",
+     "values": [
+      6,
+      6,
+      0,
+      136
+     ]
+    },
+    {
+     "key": "/articles/how-long-renovation-takes/",
+     "values": [
+      6,
+      6,
+      33.33333333,
+      27.66666667
+     ]
+    },
+    {
+     "key": "/partners/",
+     "values": [
+      6,
+      6,
+      33.33333333,
+      17
+     ]
+    },
+    {
+     "key": "/services/furnishing/",
+     "values": [
+      6,
+      5,
+      33.33333333,
+      195
+     ]
+    },
+    {
+     "key": "/domnatenistoy",
+     "values": [
+      5,
+      5,
+      80,
+      2.8
+     ]
+    },
+    {
+     "key": "/glossary/gypsum-ceiling-term/",
+     "values": [
+      5,
+      5,
+      20,
+      12
+     ]
+    },
+    {
+     "key": "/services/new-build-renovation/",
+     "values": [
+      5,
+      5,
+      20,
+      7
+     ]
+    },
+    {
+     "key": "/services/turnkey-renovation/",
+     "values": [
+      5,
+      5,
+      40,
+      14.6
+     ]
+    },
+    {
+     "key": "/articles/renovation-steps-where-to-start/",
+     "values": [
+      4,
+      4,
+      75,
+      53.75
+     ]
+    },
+    {
+     "key": "/articles/winter-renovation/",
+     "values": [
+      4,
+      3,
+      25,
+      11.25
+     ]
+    },
+    {
+     "key": "/careers/",
+     "values": [
+      4,
+      4,
+      50,
+      19
+     ]
+    },
+    {
+     "key": "/complexes/garinsky/",
+     "values": [
+      4,
+      1,
+      0,
+      15.5
+     ]
+    },
+    {
+     "key": "/tools/materials-calculator/",
+     "values": [
+      4,
+      4,
+      75,
+      3.75
+     ]
+    },
+    {
+     "key": "/articles/bathroom-renovation-guide/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      10.33333333
+     ]
+    },
+    {
+     "key": "/articles/common-renovation-mistakes/",
+     "values": [
+      3,
+      3,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/glossary/built-in-shower/",
+     "values": [
+      3,
+      2,
+      33.33333333,
+      27.33333333
+     ]
+    },
+    {
+     "key": "/glossary/kraab-profile/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      10
+     ]
+    },
+    {
+     "key": "/portfolio/garinsky-20/",
+     "values": [
+      3,
+      2,
+      66.66666667,
+      4.66666667
+     ]
+    },
+    {
+     "key": "/services/bathroom-renovation/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      10
+     ]
+    },
+    {
+     "key": "/tools/electrical-calculator/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      12.66666667
+     ]
+    },
+    {
+     "key": "/tools/renovation-cost/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      15.66666667
+     ]
+    },
+    {
+     "key": "/articles/renovation-warranty-guide/",
+     "values": [
+      2,
+      2,
+      50,
+      330
+     ]
+    },
+    {
+     "key": "/compare/hidden-doors-vs-regular/",
+     "values": [
+      2,
+      2,
+      0,
+      14.5
+     ]
+    },
+    {
+     "key": "/complexes/park-stolits/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/complexes/prospekt-mira/",
+     "values": [
+      2,
+      2,
+      50,
+      639
+     ]
+    },
+    {
+     "key": "/complexes/svoboda-village/",
+     "values": [
+      2,
+      2,
+      0,
+      21
+     ]
+    },
+    {
+     "key": "/glossary/damper-tape/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/glossary/low-voltage-panel/",
+     "values": [
+      2,
+      2,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/manifold-unit/",
+     "values": [
+      2,
+      2,
+      50,
+      10.5
+     ]
+    },
+    {
+     "key": "/glossary/rcd-and-rcbo/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/page9044140.html",
+     "values": [
+      2,
+      2,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/services/",
+     "values": [
+      2,
+      2,
+      50,
+      11.5
+     ]
+    },
+    {
+     "key": "/services/kitchen-renovation/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/tools/renovation-timeline/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/tools/tile-calculator/",
+     "values": [
+      2,
+      2,
+      50,
+      11
+     ]
+    },
+    {
+     "key": "/2",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/about-us",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-245120957521-4-stula-lars-komplekt-chernii-plastik",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-375731662541-4-stula-lars-komplekt-temno-sinii",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-556268335821-4-stula-lars-komplekt-chernii",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-941212407381-stul-wassu-temno-oranzhevii",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/apartment-soundproofing/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/bathroom-waterproofing/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/ceiling-options/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/cottage-renovation/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/flooring-options/",
+     "values": [
+      1,
+      1,
+      0,
+      16
+     ]
+    },
+    {
+     "key": "/articles/hidden-interior-doors/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/how-to-choose-renovation-company/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/kids-room-renovation/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/kitchen-living-room-zoning/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/new-build-handover-inspection/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/new-build-renovation-guide/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/one-room-apartment-renovation-cost/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/renovation-for-rental/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/rough-finishing-what-is-included/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/toilet-installation/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/underfloor-heating/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/wall-finishing-options/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/wiring-and-plumbing-renovation/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/compare/contractor-vs-brigade/",
+     "values": [
+      1,
+      1,
+      0,
+      18
+     ]
+    },
+    {
+     "key": "/compare/design-project-vs-no-project/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/compare/microcement-vs-porcelain/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/compare/semi-dry-vs-wet-screed/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/compare/white-box-vs-shell/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/complexes/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/4you/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/adagio/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/akademichesky/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/complexes/aleksandrovsky-sad/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/baltiysky/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/bely-parus/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/chistye-rosy/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/depo/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/ekaterininsky-park/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/malakhit/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/millenium/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/murzinka/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/na-nekrasova/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/novokoltsovsky/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/obraztsovo/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/olkhovsky-park/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/palniks/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/radishcheva/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/reka/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/shishimskaya-gorka/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/trinity/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/yuzhnye-kvartaly/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/zapovednik/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/consent/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/glossary/fiberglass-mesh/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    }
+   ]
+  },
+  "landing90": {
+   "totals": [
+    1380,
+    1136,
+    43.26086957,
+    67.43043478
+   ],
+   "rows": [
+    {
+     "key": "/",
+     "values": [
+      567,
+      433,
+      54.14462081,
+      81.31569665
+     ]
+    },
+    {
+     "key": "/lp/new-build/",
+     "values": [
+      366,
+      329,
+      22.40437158,
+      55.02185792
+     ]
+    },
+    {
+     "key": "/about/",
+     "values": [
+      42,
+      28,
+      73.80952381,
+      184
+     ]
+    },
+    {
+     "key": "/prices/",
+     "values": [
+      31,
+      29,
+      41.93548387,
+      21.32258065
+     ]
+    },
+    {
+     "key": "/contacts/",
+     "values": [
+      28,
+      28,
+      78.57142857,
+      35.42857143
+     ]
+    },
+    {
+     "key": "/glossary/k2-k3-k4/",
+     "values": [
+      28,
+      26,
+      21.42857143,
+      84.67857143
+     ]
+    },
+    {
+     "key": "/articles/redevelopment-approval-yekaterinburg/",
+     "values": [
+      27,
+      24,
+      11.11111111,
+      24.92592593
+     ]
+    },
+    {
+     "key": "/portfolio/",
+     "values": [
+      18,
+      18,
+      38.88888889,
+      23.77777778
+     ]
+    },
+    {
+     "key": "/articles/apartment-renovation-cost-yekaterinburg/",
+     "values": [
+      10,
+      10,
+      0,
+      126.9
+     ]
+    },
+    {
+     "key": "/new",
+     "values": [
+      10,
+      7,
+      20,
+      446.4
+     ]
+    },
+    {
+     "key": "/articles/how-long-renovation-takes/",
+     "values": [
+      8,
+      8,
+      25,
+      24.5
+     ]
+    },
+    {
+     "key": "/articles",
+     "values": [
+      7,
+      3,
+      0,
+      200.85714286
+     ]
+    },
+    {
+     "key": "/articles/renovation-steps-where-to-start/",
+     "values": [
+      7,
+      7,
+      42.85714286,
+      177.57142857
+     ]
+    },
+    {
+     "key": "/domnatenistoy",
+     "values": [
+      7,
+      7,
+      71.42857143,
+      4.14285714
+     ]
+    },
+    {
+     "key": "/services/major-renovation/",
+     "values": [
+      7,
+      7,
+      42.85714286,
+      4.71428571
+     ]
+    },
+    {
+     "key": "/articles/renovation-warranty-guide/",
+     "values": [
+      6,
+      6,
+      33.33333333,
+      117.5
+     ]
+    },
+    {
+     "key": "/partners/",
+     "values": [
+      6,
+      6,
+      33.33333333,
+      17
+     ]
+    },
+    {
+     "key": "/partnership",
+     "values": [
+      6,
+      5,
+      66.66666667,
+      22.5
+     ]
+    },
+    {
+     "key": "/services/furnishing/",
+     "values": [
+      6,
+      5,
+      33.33333333,
+      195
+     ]
+    },
+    {
+     "key": "/services/new-build-renovation/",
+     "values": [
+      6,
+      6,
+      33.33333333,
+      5.83333333
+     ]
+    },
+    {
+     "key": "/services/turnkey-renovation/",
+     "values": [
+      6,
+      6,
+      50,
+      12.16666667
+     ]
+    },
+    {
+     "key": "/articles/winter-renovation/",
+     "values": [
+      5,
+      4,
+      40,
+      9
+     ]
+    },
+    {
+     "key": "/careers/",
+     "values": [
+      5,
+      5,
+      40,
+      18
+     ]
+    },
+    {
+     "key": "/glossary/gypsum-ceiling-term/",
+     "values": [
+      5,
+      5,
+      20,
+      12
+     ]
+    },
+    {
+     "key": "/complexes/garinsky/",
+     "values": [
+      4,
+      1,
+      0,
+      15.5
+     ]
+    },
+    {
+     "key": "/complexes/svoboda-village/",
+     "values": [
+      4,
+      4,
+      0,
+      18.25
+     ]
+    },
+    {
+     "key": "/tools/materials-calculator/",
+     "values": [
+      4,
+      4,
+      75,
+      3.75
+     ]
+    },
+    {
+     "key": "/articles/",
+     "values": [
+      3,
+      2,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/bathroom-renovation-guide/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      10.33333333
+     ]
+    },
+    {
+     "key": "/articles/common-renovation-mistakes/",
+     "values": [
+      3,
+      3,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/two-room-apartment-renovation-cost/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      11
+     ]
+    },
+    {
+     "key": "/glossary/built-in-shower/",
+     "values": [
+      3,
+      2,
+      33.33333333,
+      27.33333333
+     ]
+    },
+    {
+     "key": "/glossary/kraab-profile/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      10
+     ]
+    },
+    {
+     "key": "/portfolio/garinsky-20/",
+     "values": [
+      3,
+      2,
+      66.66666667,
+      4.66666667
+     ]
+    },
+    {
+     "key": "/services/bathroom-renovation/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      10
+     ]
+    },
+    {
+     "key": "/tools/electrical-calculator/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      12.66666667
+     ]
+    },
+    {
+     "key": "/tools/renovation-cost/",
+     "values": [
+      3,
+      3,
+      33.33333333,
+      15.66666667
+     ]
+    },
+    {
+     "key": "/articles/how-to-choose-renovation-company/",
+     "values": [
+      2,
+      2,
+      50,
+      11
+     ]
+    },
+    {
+     "key": "/articles/one-room-apartment-renovation-cost/",
+     "values": [
+      2,
+      2,
+      50,
+      13
+     ]
+    },
+    {
+     "key": "/compare/hidden-doors-vs-regular/",
+     "values": [
+      2,
+      2,
+      0,
+      14.5
+     ]
+    },
+    {
+     "key": "/complexes/",
+     "values": [
+      2,
+      2,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/akademichesky/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/complexes/bely-parus/",
+     "values": [
+      2,
+      2,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/park-stolits/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/complexes/prospekt-mira/",
+     "values": [
+      2,
+      2,
+      50,
+      639
+     ]
+    },
+    {
+     "key": "/complexes/strana-entuziastov/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/complexes/yuzhnye-kvartaly/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/glossary/damper-tape/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/glossary/low-voltage-panel/",
+     "values": [
+      2,
+      2,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/manifold-unit/",
+     "values": [
+      2,
+      2,
+      50,
+      10.5
+     ]
+    },
+    {
+     "key": "/glossary/rcd-and-rcbo/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/how-we-work/",
+     "values": [
+      2,
+      2,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/klientotsentrychnost",
+     "values": [
+      2,
+      2,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/old/tpost/cadpk9x8ei-remont-mkr-solnechnii",
+     "values": [
+      2,
+      2,
+      0,
+      15.5
+     ]
+    },
+    {
+     "key": "/page9044140.html",
+     "values": [
+      2,
+      2,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/services/",
+     "values": [
+      2,
+      2,
+      50,
+      11.5
+     ]
+    },
+    {
+     "key": "/services/kitchen-renovation/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/tools/renovation-timeline/",
+     "values": [
+      2,
+      2,
+      50,
+      7.5
+     ]
+    },
+    {
+     "key": "/tools/tile-calculator/",
+     "values": [
+      2,
+      2,
+      50,
+      11
+     ]
+    },
+    {
+     "key": "/tpost/55lum0b36l-prospekt-kosmonavtov-kvartira",
+     "values": [
+      2,
+      2,
+      50,
+      18
+     ]
+    },
+    {
+     "key": "/2",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/about-us",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-245120957521-4-stula-lars-komplekt-chernii-plastik",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-375731662541-4-stula-lars-komplekt-temno-sinii",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-556268335821-4-stula-lars-komplekt-chernii",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/alexey/tproduct/415700074-941212407381-stul-wassu-temno-oranzhevii",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/apartment-soundproofing/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/bathroom-waterproofing/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/ceiling-options/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/cottage-renovation/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/flooring-options/",
+     "values": [
+      1,
+      1,
+      0,
+      16
+     ]
+    },
+    {
+     "key": "/articles/hidden-interior-doors/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/kids-room-renovation/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/kitchen-living-room-zoning/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/new-build-handover-inspection/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/new-build-renovation-guide/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/poryadok-remonta-kvartiry-s-chego-nachat",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/remont-kuhni-pod-klyuch",
+     "values": [
+      1,
+      1,
+      0,
+      21
+     ]
+    },
+    {
+     "key": "/articles/renovation-estimate/",
+     "values": [
+      1,
+      1,
+      0,
+      102
+     ]
+    },
+    {
+     "key": "/articles/renovation-for-rental/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/rough-finishing-what-is-included/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/skolko-dlitsya-remont-kvartiry",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/toilet-installation/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/underfloor-heating/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/articles/wall-finishing-options/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/articles/wiring-and-plumbing-renovation/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/compare/contractor-vs-brigade/",
+     "values": [
+      1,
+      1,
+      0,
+      18
+     ]
+    },
+    {
+     "key": "/compare/design-project-vs-no-project/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/compare/microcement-vs-porcelain/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/compare/semi-dry-vs-wet-screed/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/compare/white-box-vs-shell/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/complexes/4you/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/adagio/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/aleksandrovsky-sad/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/baltiysky/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/chistye-rosy/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/depo/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/ekaterininsky-park/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/malakhit/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/millenium/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/murzinka/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/na-nekrasova/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/novokoltsovsky/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/obraztsovo/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/olkhovsky-park/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/palniks/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/radishcheva/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/reka/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/shishimskaya-gorka/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/trinity/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/zapovednik/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/complexes/zavidovo/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/consent/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/furniture/custom-kitchens/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/fiberglass-mesh/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/glossary/floor-junction/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/magnetic-track-term/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/staged-payment/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/water-hammer/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/glossary/white-box/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/materials/",
+     "values": [
+      1,
+      1,
+      0,
+      16
+     ]
+    },
+    {
+     "key": "/materials/gypsum-plaster/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/materials/large-format-porcelain/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/mebel",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/page13133663.html",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/page28855508.html",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/page8409051.html",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/policy",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/portfolio/cosmotheca/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/portfolio/garinsky/",
+     "values": [
+      1,
+      1,
+      0,
+      15
+     ]
+    },
+    {
+     "key": "/portfolio/trinity-14/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/privacy-policy/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/remont-prikhozhej-vstroennyj-shkaf-i-skrytye-dveri/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/services/redevelopment/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/termos",
+     "values": [
+      1,
+      1,
+      0,
+      92
+     ]
+    },
+    {
+     "key": "/tools/payment-schedule/",
+     "values": [
+      1,
+      1,
+      100,
+      0
+     ]
+    },
+    {
+     "key": "/tpost/pzv1m55fmd-elektrika-ul-akademika-saharova",
+     "values": [
+      1,
+      1,
+      0,
+      65
+     ]
+    },
+    {
+     "key": "/warranty/",
+     "values": [
+      1,
+      1,
+      0,
+      149
+     ]
+    }
+   ]
+  },
+  "daily": {
+   "totals": [
+    962,
+    843
+   ],
+   "rows": [
+    {
+     "key": "2026-11-14",
+     "values": [
+      32,
+      31
+     ]
+    },
+    {
+     "key": "2026-11-15",
+     "values": [
+      27,
+      25
+     ]
+    },
+    {
+     "key": "2026-11-16",
+     "values": [
+      55,
+      52
+     ]
+    },
+    {
+     "key": "2026-11-17",
+     "values": [
+      60,
+      56
+     ]
+    },
+    {
+     "key": "2026-11-18",
+     "values": [
+      53,
+      48
+     ]
+    },
+    {
+     "key": "2026-11-19",
+     "values": [
+      22,
+      22
+     ]
+    },
+    {
+     "key": "2026-11-20",
+     "values": [
+      20,
+      20
+     ]
+    },
+    {
+     "key": "2026-11-21",
+     "values": [
+      23,
+      23
+     ]
+    },
+    {
+     "key": "2026-11-22",
+     "values": [
+      20,
+      19
+     ]
+    },
+    {
+     "key": "2026-11-23",
+     "values": [
+      38,
+      33
+     ]
+    },
+    {
+     "key": "2026-11-24",
+     "values": [
+      28,
+      28
+     ]
+    },
+    {
+     "key": "2026-11-25",
+     "values": [
+      36,
+      32
+     ]
+    },
+    {
+     "key": "2026-11-26",
+     "values": [
+      37,
+      35
+     ]
+    },
+    {
+     "key": "2026-11-27",
+     "values": [
+      54,
+      50
+     ]
+    },
+    {
+     "key": "2026-11-28",
+     "values": [
+      44,
+      39
+     ]
+    },
+    {
+     "key": "2026-11-29",
+     "values": [
+      36,
+      33
+     ]
+    },
+    {
+     "key": "2026-11-30",
+     "values": [
+      33,
+      33
+     ]
+    },
+    {
+     "key": "2026-12-01",
+     "values": [
+      39,
+      38
+     ]
+    },
+    {
+     "key": "2026-12-02",
+     "values": [
+      27,
+      27
+     ]
+    },
+    {
+     "key": "2026-12-03",
+     "values": [
+      31,
+      30
+     ]
+    },
+    {
+     "key": "2026-12-04",
+     "values": [
+      20,
+      20
+     ]
+    },
+    {
+     "key": "2026-12-05",
+     "values": [
+      15,
+      13
+     ]
+    },
+    {
+     "key": "2026-12-06",
+     "values": [
+      27,
+      25
+     ]
+    },
+    {
+     "key": "2026-12-07",
+     "values": [
+      29,
+      25
+     ]
+    },
+    {
+     "key": "2026-12-08",
+     "values": [
+      46,
+      45
+     ]
+    },
+    {
+     "key": "2026-12-09",
+     "values": [
+      61,
+      55
+     ]
+    },
+    {
+     "key": "2026-12-10",
+     "values": [
+      32,
+      29
+     ]
+    },
+    {
+     "key": "2026-12-11",
+     "values": [
+      17,
+      16
+     ]
+    }
+   ]
+  },
+  "goalsAny": {
+   "totals": [
+    163
+   ],
+   "rows": [
+    {
+     "key": "Ad traffic",
+     "values": [
+      116
+     ]
+    },
+    {
+     "key": "Direct traffic",
+     "values": [
+      36
+     ]
+    },
+    {
+     "key": "Search engine traffic",
+     "values": [
+      11
+     ]
+    }
+   ]
+  },
+  "leads": {
+   "goals": [
+    {
+     "id": 637701315,
+     "name": "Автоцель: отправка формы"
+    },
+    {
+     "id": 680197203,
+     "name": "Заявка с сайта (lead)"
+    },
+    {
+     "id": 680197561,
+     "name": "Квиз: дошёл до телефона (quiz_done)"
+    }
+   ],
+   "bySource": {
+    "totals": [
+     26,
+     13,
+     36
+    ],
+    "rows": [
+     {
+      "key": "Ad traffic",
+      "values": [
+       14,
+       5,
+       36
+      ]
+     },
+     {
+      "key": "Direct traffic",
+      "values": [
+       10,
+       7,
+       0
+      ]
+     },
+     {
+      "key": "Search engine traffic",
+      "values": [
+       2,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "byLanding": {
+    "totals": [
+     26,
+     13,
+     36
+    ],
+    "rows": [
+     {
+      "key": "/lp/new-build/",
+      "values": [
+       16,
+       5,
+       36
+      ]
+     },
+     {
+      "key": "/",
+      "values": [
+       7,
+       6,
+       0
+      ]
+     },
+     {
+      "key": "/services/turnkey-renovation/",
+      "values": [
+       2,
+       1,
+       0
+      ]
+     },
+     {
+      "key": "/careers/",
+      "values": [
+       1,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "daily": {
+    "totals": [
+     26,
+     13,
+     36
+    ],
+    "rows": [
+     {
+      "key": "2026-11-14",
+      "values": [
+       0,
+       0,
+       2
+      ]
+     },
+     {
+      "key": "2026-11-15",
+      "values": [
+       4,
+       3,
+       1
+      ]
+     },
+     {
+      "key": "2026-11-16",
+      "values": [
+       1,
+       1,
+       3
+      ]
+     },
+     {
+      "key": "2026-11-17",
+      "values": [
+       3,
+       0,
+       7
+      ]
+     },
+     {
+      "key": "2026-11-18",
+      "values": [
+       2,
+       2,
+       5
+      ]
+     },
+     {
+      "key": "2026-11-19",
+      "values": [
+       3,
+       1,
+       2
+      ]
+     },
+     {
+      "key": "2026-11-20",
+      "values": [
+       0,
+       0,
+       2
+      ]
+     },
+     {
+      "key": "2026-11-21",
+      "values": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "key": "2026-11-22",
+      "values": [
+       0,
+       0,
+       6
+      ]
+     },
+     {
+      "key": "2026-11-23",
+      "values": [
+       0,
+       0,
+       3
+      ]
+     },
+     {
+      "key": "2026-11-24",
+      "values": [
+       6,
+       0,
+       1
+      ]
+     },
+     {
+      "key": "2026-11-25",
+      "values": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "key": "2026-11-26",
+      "values": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "key": "2026-11-27",
+      "values": [
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "key": "2026-12-02",
+      "values": [
+       1,
+       1,
+       0
+      ]
+     },
+     {
+      "key": "2026-12-03",
+      "values": [
+       1,
+       1,
+       0
+      ]
+     },
+     {
+      "key": "2026-12-04",
+      "values": [
+       3,
+       3,
+       0
+      ]
+     },
+     {
+      "key": "2026-12-08",
+      "values": [
+       2,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "byLanding90": {
+    "totals": [
+     43,
+     17,
+     40
+    ],
+    "rows": [
+     {
+      "key": "/",
+      "values": [
+       20,
+       9,
+       0
+      ]
+     },
+     {
+      "key": "/lp/new-build/",
+      "values": [
+       17,
+       6,
+       40
+      ]
+     },
+     {
+      "key": "/services/turnkey-renovation/",
+      "values": [
+       2,
+       1,
+       0
+      ]
+     },
+     {
+      "key": "/careers/",
+      "values": [
+       1,
+       1,
+       0
+      ]
+     },
+     {
+      "key": "/contacts/",
+      "values": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "key": "/new",
+      "values": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "key": "/partnership",
+      "values": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
