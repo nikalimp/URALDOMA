@@ -2,6 +2,9 @@
   "project": "URALDOMA",
   "repo": "nikalimp/URALDOMA",
   "site_dir": ".",
+  "targets": {
+    "prod": { "url": "https://uraldoma.ru", "ftp_dir_secret": "FTP_DIR", "ssh_dir_secret": "SITE_DIR", "indexable": true }
+  },
   "url": "https://uraldoma.ru",
   "adapter": "ssh-ftp",
   "mode": "auto",

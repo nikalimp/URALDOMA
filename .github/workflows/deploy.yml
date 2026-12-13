@@ -39,5 +39,6 @@ jobs:
       out_dir: out
       app_path: ""
       rsync_exclude: ""           # файлов, живущих только на сервере, внутри www/uraldoma.ru/ нет
+      target: prod
       url: https://uraldoma.ru
     secrets: inherit
