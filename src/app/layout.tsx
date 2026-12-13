@@ -34,8 +34,35 @@ const themeColors = tokenColor("background");
 // Тема до первой отрисовки: сохранённый выбор или системная; при «как в системе» следим за сменой темы ОС
 const themeScript = `(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function s(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var k=t?t==='dark':m.matches;d.classList.toggle('dark',k);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',k?'${themeColors.dark}':'${themeColors.light}')}s();m.addEventListener&&m.addEventListener('change',s);if(/[?&]grid(=|&|$)/.test(location.search))d.setAttribute('data-grid','')})()`;
 
-const metrikaScript = (id: number) =>
-  `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${id}','ym');ym(${id},'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});`;
+// Команды Метрики сразу попадают в очередь. Сетевой скрипт загружается после первого кадра.
+const metrikaScript = (id: number) => `
+  (function () {
+    const ym = window.ym = window.ym || function () {
+      (ym.a = ym.a || []).push(arguments);
+    };
+    ym.l = Date.now();
+    ym(${id}, "init", {
+      ssr: true, webvisor: true, clickmap: true, referrer: document.referrer,
+      url: location.href, accurateTrackBounce: true, trackLinks: true
+    });
+    const src = "https://mc.yandex.ru/metrika/tag.js?id=${id}";
+    function load() {
+      if (Array.from(document.scripts).some((script) => script.src === src)) return;
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = src;
+      document.head.appendChild(script);
+    }
+    function afterLoad() {
+      if (window.requestIdleCallback) window.requestIdleCallback(load, { timeout: 1500 });
+      else setTimeout(load, 0);
+    }
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
+    window.addEventListener("pointerdown", load, { once: true, passive: true });
+    window.addEventListener("keydown", load, { once: true });
+  })();
+`;
 
 // Цели Метрики без правки компонентов: клики по телефону, почте и Telegram
 const goalsScript = `document.addEventListener('click',function(e){if(!window.ym||!e.target.closest)return;var q=e.target.closest('[data-goal]');if(q)ym(${site.metrikaId},'reachGoal',q.getAttribute('data-goal'));var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';var g=h.indexOf('tel:')===0?'phone':h.indexOf('mailto:')===0?'email':h.indexOf('t.me')>-1?'telegram':'';if(g)ym(${site.metrikaId},'reachGoal',g)});`;
