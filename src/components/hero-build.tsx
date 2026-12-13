@@ -34,10 +34,12 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
     const v = vid.current;
     let raf = 0, target = 0, blobUrl = "", cancelled = false;
     let prime = () => {};
+    let startMobileVideo = () => {};
     // Ролик грузим целиком в Blob со стримингом прогресса (--pl-p для прелоадера):
     // прелоадер не уходит, пока видео полностью не скачалось и не декодировало первый кадр.
     if (v && video) {
-      const src = innerWidth < 768 && video.small ? video.small : video.src;
+      const mobile = matchMedia("(max-width: 767px)").matches;
+      const src = mobile && video.small ? video.small : video.src;
       const root = document.documentElement;
       let primed = false, signaled = false;
       const setProgress = (p: number) => root.style.setProperty("--pl-p", Math.min(1, Math.max(0.04, p)).toFixed(3));
@@ -78,7 +80,20 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
           v.load();
         }
       };
-      void loadFull();
+      // На телефоне сначала показываем постер. Видео подключается при первой прокрутке.
+      if (mobile) {
+        startMobileVideo = () => {
+          v.src = src;
+          v.load();
+        };
+        addEventListener("scroll", startMobileVideo, { passive: true, once: true });
+        if (scrollY > 0) {
+          removeEventListener("scroll", startMobileVideo);
+          startMobileVideo();
+        }
+      } else {
+        void loadFull();
+      }
       // iOS Safari не рисует кадры при перемотке, пока ролик ни разу не играл: короткий play/pause без звука «будит» декодер.
       // Если браузер запретил автозапуск, будим на первом касании или прокрутке.
       prime = () => {
@@ -127,7 +142,7 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
     update();
     addEventListener("scroll", on, { passive: true });
     addEventListener("resize", on);
-    return () => { cancelled = true; removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); cancelAnimationFrame(loop); removeEventListener("touchstart", prime); removeEventListener("scroll", prime); if (blobUrl) URL.revokeObjectURL(blobUrl); };
+    return () => { cancelled = true; removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); cancelAnimationFrame(loop); removeEventListener("touchstart", prime); removeEventListener("scroll", prime); removeEventListener("scroll", startMobileVideo); if (blobUrl) URL.revokeObjectURL(blobUrl); };
   }, [steps.length, video, intro]);
 
   return (
@@ -135,7 +150,7 @@ export function HeroBuild({ photo, video, frames, assembly, steps, intro = 0.12,
       <div className="sticky top-0 h-svh overflow-hidden bg-secondary">
         {video ? (
           <>
-            {/* Ролик без src в HTML: его подставляет скрипт из Blob. Без JS и при «уменьшить движение» — финальный кадр картинкой */}
+            {/* Ролик получает src после гидратации на десктопе и после прокрутки на телефоне. При уменьшении движения виден финальный кадр. */}
             <video ref={vid} className="hero-video absolute inset-0 size-full object-cover" muted playsInline preload="auto" poster={video.poster} aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={video.end} alt={video.alt} width={1920} height={1080} loading="lazy" decoding="async" className="hero-video-end absolute inset-0 size-full object-cover" />
