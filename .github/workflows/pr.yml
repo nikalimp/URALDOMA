@@ -26,5 +26,6 @@ jobs:
       out_dir: out
       app_path: ""
       rsync_exclude: ""
+      target: prod
       url: https://uraldoma.ru
     secrets: inherit
