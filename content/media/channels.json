@@ -198,6 +198,10 @@
   "wall-painting-prep-checklist": {
    "tg": "https://t.me/uraldomaekb/58",
    "max": "off"
+  },
+  "house-renovation-estimate": {
+   "tg": "https://t.me/uraldomaekb/59",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -251,6 +255,7 @@
   "55": "02fcab0b2038",
   "56": "ccaf799b6ff4",
   "57": "beffee54ba25",
-  "58": "1e640deea16c"
+  "58": "1e640deea16c",
+  "59": "7432392f361b"
  }
 }
