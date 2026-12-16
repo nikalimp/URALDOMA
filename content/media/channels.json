@@ -202,6 +202,10 @@
   "house-renovation-estimate": {
    "tg": "https://t.me/uraldomaekb/59",
    "max": "off"
+  },
+  "soundproofing-materials-comparison": {
+   "tg": "https://t.me/uraldomaekb/60",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -256,6 +260,7 @@
   "56": "ccaf799b6ff4",
   "57": "beffee54ba25",
   "58": "1e640deea16c",
-  "59": "7432392f361b"
+  "59": "7432392f361b",
+  "60": "a1101fca38e7"
  }
 }
