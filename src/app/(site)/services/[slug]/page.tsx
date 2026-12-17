@@ -8,6 +8,7 @@ import { StickyList } from "@/components/sticky-list";
 import { site } from "@/content/site";
 import { FaqList } from "@/components/faq";
 import { CtaSection } from "@/components/cta";
+import { LeadForm } from "@/components/lead-form";
 import { CaseCard } from "@/components/case-card";
 import { TariffTable } from "@/components/tariff-table";
 import { JsonLd } from "@/components/json-ld";
@@ -41,7 +42,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <JsonLd data={graph(serviceSchema(s), faqSchema(s.faq), breadcrumbs([{ name: "Главная", path: "/" }, { name: "Услуги", path: "/services/" }, { name: s.title, path }]))} />
       <PageHead crumbs={[{ name: "Главная", path: "/" }, { name: "Услуги", path: "/services/" }, { name: s.title }]} h1={s.h1} answer={s.answer} eyebrow={s.priceFrom} photo={s.cover}>
-        <a href="#lead" className={`${linkArrow} mt-6`}>Бесплатный замер <span aria-hidden="true">→</span></a>
+        {s.slug === "designer-renovation" ? (
+          <section className="mt-8 border-t border-border pt-6" aria-labelledby="project-estimate">
+            <h2 id="project-estimate" className="t-lead">Смета по готовому дизайн-проекту</h2>
+            <p className="text-body mt-2 mb-6 text-earth">
+              Оставьте телефон. Свяжемся с вами и объясним, как прислать проект. По чертежам уточним объём отделки и инженерных работ.
+            </p>
+            <LeadForm source="design-project-estimate" label="Заявка на смету по дизайн-проекту" button="Запросить смету" />
+          </section>
+        ) : (
+          <a href="#lead" className={`${linkArrow} mt-6`}>Бесплатный замер <span aria-hidden="true">→</span></a>
+        )}
       </PageHead>
 
       <Section className="pt-0 md:pt-0">
