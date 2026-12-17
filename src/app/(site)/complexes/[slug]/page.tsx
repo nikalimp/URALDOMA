@@ -48,7 +48,7 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
   const path = `/complexes/${c.slug}/`;
   const pics = cs.flatMap((x) => picsOf(x.slug));
   const cover = pics.find((p) => p.wide) ?? pics[0];
-  const planEstimate = c.slug === "garinsky" || c.slug === "trinity";
+  const planEstimate = c.kind === "zk" && pics.length > 0;
   // Соседи: ближайшие объекты того же типа по расстоянию
   const dist = (o: typeof c) => Math.hypot(o.geo.lat - c.geo.lat, (o.geo.lon - c.geo.lon) * 0.55);
   const near = complexes.filter((o) => o.kind === c.kind && o.slug !== c.slug).sort((a, b) => dist(a) - dist(b)).slice(0, 6);
