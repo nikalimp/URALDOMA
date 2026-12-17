@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { complexes, complexBySlug } from "@/content/complexes";
 import { inName } from "@/content/objects";
 import { caseBySlug } from "@/content/cases";
-import { tariffs, formatRub } from "@/content/tariffs";
+import { lp } from "@/content/landing-new-build";
 import Link from "next/link";
 import { Container, Grid, Section, SectionHead, Label, H2, linkArrow } from "@/components/container";
 import { PageHead } from "@/components/page-head";
@@ -11,7 +11,9 @@ import { CaseCard } from "@/components/case-card";
 import { FaqList } from "@/components/faq";
 import { CtaSection } from "@/components/cta";
 import { LeadMagnetSection } from "@/components/lead-magnet";
-import { LeadForm } from "@/components/lead-form";
+import { QuickLeadCard } from "@/components/quick-lead";
+import { RenovationProof } from "@/components/renovation-proof";
+import { TariffTable } from "@/components/tariff-table";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbs, complexServiceSchema, faqSchema, graph } from "@/lib/schema";
 import { pageMeta } from "@/lib/meta";
@@ -48,24 +50,30 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
   const path = `/complexes/${c.slug}/`;
   const pics = cs.flatMap((x) => picsOf(x.slug));
   const cover = pics.find((p) => p.wide) ?? pics[0];
-  const planEstimate = c.kind === "zk" && pics.length > 0;
+  const apartment = c.kind === "zk";
+  const examples = lp.cases.slice(0, 2).map(caseBySlug).filter((example) => example !== undefined);
   // Соседи: ближайшие объекты того же типа по расстоянию
   const dist = (o: typeof c) => Math.hypot(o.geo.lat - c.geo.lat, (o.geo.lon - c.geo.lon) * 0.55);
   const near = complexes.filter((o) => o.kind === c.kind && o.slug !== c.slug).sort((a, b) => dist(a) - dist(b)).slice(0, 6);
   return (
     <>
       <JsonLd data={graph(complexServiceSchema({ ...c, address, serviceType: c.kind === "kp" ? "Ремонт и отделка дома" : "Ремонт квартиры" }), c.faq.length ? faqSchema(c.faq) : null, breadcrumbs([{ name: "Главная", path: "/" }, { name: "Ремонт в ЖК", path: "/complexes/" }, { name: c.name, path }]))} />
-      <PageHead crumbs={[{ name: "Главная", path: "/" }, { name: "Ремонт в ЖК", path: "/complexes/" }, { name: c.name }]} h1={c.h1} answer={c.answer} photo={cover?.key}>
-        {planEstimate && (
-          <section className="mt-8 border-t border-border pt-6" aria-labelledby="plan-estimate">
-            <h2 id="plan-estimate" className="t-lead">Смета по вашей планировке</h2>
-            <p className="text-body mt-2 mb-6 text-earth">
-              Оставьте телефон. Уточним площадь и состояние отделки, согласуем бесплатный замер и подготовим смету.
-            </p>
-            <LeadForm source={`complex-plan:${c.slug}`} label="Заявка на смету по планировке" button="Запросить смету" />
-          </section>
+      <PageHead
+        crumbs={[{ name: "Главная", path: "/" }, { name: "Ремонт в ЖК", path: "/complexes/" }, { name: c.name }]}
+        h1={c.h1}
+        answer={c.answer}
+        photo={cover?.key}
+        aside={apartment && (
+          <div id="plan-estimate">
+            <QuickLeadCard
+              source={`complex-plan:${c.slug}`}
+              title="Смета по вашей планировке"
+              subtitle="Уточним площадь и состояние отделки, согласуем бесплатный замер и подготовим смету."
+              button="Запросить смету"
+            />
+          </div>
         )}
-      </PageHead>
+      />
       <Container>
         <dl className="grid grid-cols-1 gap-x-gutter sm:grid-cols-2 md:grid-cols-12">
           {c.facts.map(([k, v]) => (
@@ -114,6 +122,21 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
+      {apartment && pics.length === 0 && (
+        <Section>
+          <Container>
+            <SectionHead
+              label="Портфолио"
+              title={<>Наши ремонты <em>в других ЖК Екатеринбурга</em></>}
+              aside="В каждой карточке указано, в каком доме выполнен ремонт."
+            />
+            <div className="grid grid-cols-1 gap-x-gutter gap-y-12 md:grid-cols-2">
+              {examples.map((example) => <CaseCard key={example.slug} c={example} ratio="aspect-[4/3]" sizes="(min-width: 768px) 50vw, 100vw" />)}
+            </div>
+          </Container>
+        </Section>
+      )}
+
       <Section>
         <Container>
           <SectionHead n="—" label="Старт" title={<>Как начать ремонт <em>в {inName(c.name)}</em></>} />
@@ -133,9 +156,16 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
         <Container>
           <SectionHead n="—" label="Цены" title={<>Сколько стоят <em>работы</em></>} aside={c.kind === "kp" ? "Стоимость работ по тарифам для домов 120, 180 и 250 м². Материалы и мебель — отдельно, точная смета после замера." : "Стоимость работ по тарифам для типичных площадей. Материалы и мебель — отдельно, точная смета после замера."} />
           <PriceExamples areas={areas[c.kind]} caption={`Стоимость работ по тарифам: ${c.name}`} />
+          {apartment && (
+            <details className="mt-8 border-t border-border pt-5">
+              <summary className="t-lead cursor-pointer hover:text-brand">Что входит в каждый тариф</summary>
+              <div className="mt-8"><TariffTable /></div>
+            </details>
+          )}
         </Container>
       </Section>
 
+      {apartment && <RenovationProof />}
       {c.faq.length > 0 && (
         <Section>
           <Container>
@@ -173,7 +203,7 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
           </Grid>
         </Container>
       </Section>
-      <LeadMagnetSection source={`complex:${c.slug}`} defaultDoc="priemka" />
+      <LeadMagnetSection source={`complex:${c.slug}`} defaultDoc={apartment ? "smeta" : "priemka"} />
       <CtaSection source={`complex:${c.slug}`} />
     </>
   );

@@ -2,10 +2,9 @@ import { site } from "@/content/site";
 import { lp } from "@/content/landing-new-build";
 import { caseBySlug, type Case } from "@/content/cases";
 import { home } from "@/content/home";
-import { reviews, reviewsSource } from "@/content/reviews";
 import { pic } from "@/content/photos";
 import { tariffCommon } from "@/content/tariffs";
-import { Container, Grid, Section, SectionHead, H2 } from "@/components/container";
+import { Container, Grid, Section, SectionHead } from "@/components/container";
 import { Logo } from "@/components/logo";
 import { Img } from "@/components/photo";
 import { QuickLeadCard } from "@/components/quick-lead";
@@ -13,6 +12,7 @@ import { CaseCard } from "@/components/case-card";
 import { TariffTable } from "@/components/tariff-table";
 import { LeadMagnetSection } from "@/components/lead-magnet";
 import { CtaSection } from "@/components/cta";
+import { RenovationProof } from "@/components/renovation-proof";
 import { pageMeta } from "@/lib/meta";
 
 // Рекламный лендинг под Яндекс Директ (Поиск): без квиза и без лишних секций.
@@ -128,39 +128,7 @@ export default function NewBuildLanding() {
         {/* 4.5. Лид-магнит: оба PDF-гайда за телефон для тех, кто ещё не готов к замеру */}
         <LeadMagnetSection source="lp-new-build" defaultDoc="smeta" />
 
-        {/* 5. Отзывы и гарантии в договоре */}
-        <Section>
-          <Container>
-            <SectionHead
-              label="Отзывы"
-              title={<>Что говорят <em>клиенты после сдачи</em></>}
-              aside={`Проверенные отзывы на ${reviewsSource.name}.`}
-            />
-            <ul className="grid grid-cols-1 gap-x-gutter md:grid-cols-3">
-              {reviews.slice(0, 3).map((r) => (
-                <li key={r.name + r.date} className="border-t border-border pt-5 pb-8">
-                  <blockquote className="text-body">«{r.text}»</blockquote>
-                  <p className="text-small mt-4 font-medium">{r.name}{r.object ? `, ${r.object}` : ""}</p>
-                  <p className="text-small text-muted-foreground">{reviewsSource.name}, {r.date}</p>
-                </li>
-              ))}
-            </ul>
-            <a href={reviewsSource.url} target="_blank" rel="noopener" className="text-small underline underline-offset-4">Все отзывы на {reviewsSource.name} <span aria-hidden="true">↗</span></a>
-
-            <Grid className="mt-16 border-t border-border pt-14 md:mt-20">
-              <p className="caps pt-[0.6em] text-muted-foreground md:col-span-3">Договор</p>
-              <H2 className="md:col-span-9 md:col-start-4">Что <em>закреплено</em> в договоре</H2>
-              <dl className="grid grid-cols-1 gap-x-gutter md:col-span-9 md:col-start-4 md:mt-12 md:grid-cols-2">
-                {home.contract.map((c) => (
-                  <div key={c.title} className="border-t border-border pt-5 pb-8">
-                    <dt className="t-lead">{c.title}</dt>
-                    <dd className="text-small mt-3 text-earth">{c.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Grid>
-          </Container>
-        </Section>
+        <RenovationProof />
 
         {/* 6. Финальная заявка */}
         <CtaSection source="lp:new-build:cta" title={<>Бесплатный замер и смета для вашей новостройки</>} />

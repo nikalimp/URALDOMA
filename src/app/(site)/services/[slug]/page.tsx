@@ -2,13 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, serviceBySlug } from "@/content/services";
 import { cases } from "@/content/cases";
+import { tariffs } from "@/content/tariffs";
 import { Container, Grid, Section, SectionHead, Label, H2, linkArrow, btnPrimary } from "@/components/container";
 import { PageHead } from "@/components/page-head";
 import { StickyList } from "@/components/sticky-list";
 import { site } from "@/content/site";
 import { FaqList } from "@/components/faq";
 import { CtaSection } from "@/components/cta";
-import { LeadForm } from "@/components/lead-form";
+import { QuickLeadCard } from "@/components/quick-lead";
+import { LeadMagnetSection } from "@/components/lead-magnet";
+import { RenovationProof } from "@/components/renovation-proof";
 import { CaseCard } from "@/components/case-card";
 import { TariffTable } from "@/components/tariff-table";
 import { JsonLd } from "@/components/json-ld";
@@ -32,6 +35,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const s = serviceBySlug((await params).slug);
   if (!s) notFound();
   const path = `/services/${s.slug}/`;
+  const projectEstimate = s.slug === "designer-renovation";
   const posts = getPosts().filter((p) => s.articles.includes(p.slug));
   const related = s.related.map((r) => serviceBySlug(r)).filter((x) => x !== undefined);
   const examples = cases.filter((c) => c.kind !== "коммерция").slice(0, 3);
@@ -41,18 +45,24 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <JsonLd data={graph(serviceSchema(s), faqSchema(s.faq), breadcrumbs([{ name: "Главная", path: "/" }, { name: "Услуги", path: "/services/" }, { name: s.title, path }]))} />
-      <PageHead crumbs={[{ name: "Главная", path: "/" }, { name: "Услуги", path: "/services/" }, { name: s.title }]} h1={s.h1} answer={s.answer} eyebrow={s.priceFrom} photo={s.cover}>
-        {s.slug === "designer-renovation" ? (
-          <section className="mt-8 border-t border-border pt-6" aria-labelledby="project-estimate">
-            <h2 id="project-estimate" className="t-lead">Смета по готовому дизайн-проекту</h2>
-            <p className="text-body mt-2 mb-6 text-earth">
-              Оставьте телефон. Свяжемся с вами и объясним, как прислать проект. По чертежам уточним объём отделки и инженерных работ.
-            </p>
-            <LeadForm source="design-project-estimate" label="Заявка на смету по дизайн-проекту" button="Запросить смету" />
-          </section>
-        ) : (
-          <a href="#lead" className={`${linkArrow} mt-6`}>Бесплатный замер <span aria-hidden="true">→</span></a>
+      <PageHead
+        crumbs={[{ name: "Главная", path: "/" }, { name: "Услуги", path: "/services/" }, { name: s.title }]}
+        h1={s.h1}
+        answer={s.answer}
+        eyebrow={s.priceFrom}
+        photo={s.cover}
+        aside={projectEstimate && (
+          <div id="project-estimate">
+            <QuickLeadCard
+              source="design-project-estimate"
+              title="Смета по готовому дизайн-проекту"
+              subtitle="Объясним, как прислать проект. По чертежам уточним объём отделки и инженерных работ."
+              button="Запросить смету"
+            />
+          </div>
         )}
+      >
+        {!projectEstimate && <a href="#lead" className={`${linkArrow} mt-6`}>Бесплатный замер <span aria-hidden="true">→</span></a>}
       </PageHead>
 
       <Section className="pt-0 md:pt-0">
@@ -77,7 +87,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <Container>
           <SectionHead n={num()} label="Стоимость" title={<>Сколько <em>стоит</em></>} aside={`Срок: ${s.timeline}. Цена работ фиксируется в договоре после бесплатного замера.`} />
           {s.showTariffs ? (
-            <TariffTable />
+            <TariffTable offers={projectEstimate ? tariffs.filter((t) => s.prices.some((p) => p.amount === t.rate)) : undefined} />
           ) : (
             <div role="table" aria-label={`Цены: ${s.title}`} className="border-t border-border">
               {s.prices.map((p) => (
@@ -158,6 +168,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Section>
       )}
 
+      {projectEstimate && (
+        <>
+          <RenovationProof />
+          <LeadMagnetSection source="design-project" defaultDoc="smeta" />
+        </>
+      )}
       <CtaSection source={`service:${s.slug}`} />
     </>
   );
