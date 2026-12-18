@@ -206,6 +206,10 @@
   "soundproofing-materials-comparison": {
    "tg": "https://t.me/uraldomaekb/60",
    "max": "off"
+  },
+  "apartment-ventilation-checklist": {
+   "tg": "https://t.me/uraldomaekb/61",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -261,6 +265,7 @@
   "57": "beffee54ba25",
   "58": "1e640deea16c",
   "59": "7432392f361b",
-  "60": "a1101fca38e7"
+  "60": "a1101fca38e7",
+  "61": "63fcb0eb0af9"
  }
 }
