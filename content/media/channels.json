@@ -218,6 +218,10 @@
   "pex-a-pipe-acceptance": {
    "tg": "https://t.me/uraldomaekb/63",
    "max": "off"
+  },
+  "turnkey-estimate-line-items": {
+   "tg": "https://t.me/uraldomaekb/64",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -276,6 +280,7 @@
   "60": "a1101fca38e7",
   "61": "63fcb0eb0af9",
   "62": "a31c2cc5153c",
-  "63": "94f3dc3dce23"
+  "63": "94f3dc3dce23",
+  "64": "2160b0b46572"
  }
 }
