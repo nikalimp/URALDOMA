@@ -222,6 +222,10 @@
   "turnkey-estimate-line-items": {
    "tg": "https://t.me/uraldomaekb/64",
    "max": "off"
+  },
+  "concealed-repairs-photo-log": {
+   "tg": "https://t.me/uraldomaekb/65",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -281,6 +285,7 @@
   "61": "63fcb0eb0af9",
   "62": "a31c2cc5153c",
   "63": "94f3dc3dce23",
-  "64": "2160b0b46572"
+  "64": "2160b0b46572",
+  "65": "dbb7388a0d7a"
  }
 }
