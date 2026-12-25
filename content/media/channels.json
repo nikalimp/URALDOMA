@@ -226,6 +226,10 @@
   "concealed-repairs-photo-log": {
    "tg": "https://t.me/uraldomaekb/65",
    "max": "off"
+  },
+  "bathroom-service-access-checklist": {
+   "tg": "https://t.me/uraldomaekb/66",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -286,6 +290,7 @@
   "62": "a31c2cc5153c",
   "63": "94f3dc3dce23",
   "64": "2160b0b46572",
-  "65": "dbb7388a0d7a"
+  "65": "dbb7388a0d7a",
+  "66": "5a87ecf4d423"
  }
 }
