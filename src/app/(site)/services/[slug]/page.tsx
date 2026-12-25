@@ -99,7 +99,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           )}
-          <Link href="/prices/#calculator" className={`${linkArrow} mt-8`}>Рассчитать стоимость <span aria-hidden="true">→</span></Link>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Link href="/prices/#calculator" className={linkArrow}>Рассчитать стоимость <span aria-hidden="true">→</span></Link>
+            <Link href="/warranty/" className="text-small underline underline-offset-4 hover:text-brand">Договор и гарантия 2 года →</Link>
+            <Link href="/knowledge/" className="text-small underline underline-offset-4 hover:text-brand">Справочник материалов и калькуляторы →</Link>
+          </div>
         </Container>
       </Section>
 

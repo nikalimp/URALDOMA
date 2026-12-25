@@ -10,6 +10,7 @@ export const metadata = pageMeta({
   title: "Политика обработки персональных данных — URALDOMA",
   description: "Как URALDOMA обрабатывает и защищает персональные данные посетителей сайта uraldoma.ru: какие данные собираем, зачем, где храним и как отозвать согласие.",
   path: "/privacy-policy/",
+  noindex: true,
 });
 
 export default function Privacy() {
