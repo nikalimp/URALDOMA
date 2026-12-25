@@ -32,7 +32,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const p = getPost((await params).slug);
   if (!p) notFound();
   const related = services.filter((s) => s.articles.includes(p.slug));
-  const more = getPosts().filter((x) => x.slug !== p.slug).slice(0, 4);
+  const allPosts = getPosts();
+  const idx = allPosts.findIndex((x) => x.slug === p.slug);
+  const others = allPosts.filter((x) => x.slug !== p.slug);
+  // Сначала статьи из тех же услуг, затем кольцевое окно — чтобы все 50+ статей получали входящие ссылки, а не только 4 свежих
+  const relatedSlugs = new Set(related.flatMap((s) => s.articles));
+  const sameTopic = others.filter((x) => relatedSlugs.has(x.slug));
+  const ring = idx >= 0
+    ? [1, 2, 3, 4].map((offset) => allPosts[(idx + offset) % allPosts.length]).filter((x) => x.slug !== p.slug)
+    : others.slice(0, 4);
+  const more = [...sameTopic.slice(0, 2), ...ring].filter((x, i, a) => a.findIndex((y) => y.slug === x.slug) === i).slice(0, 4);
   return (
     <>
       <JsonLd data={graph(articleSchema(p), breadcrumbs([{ name: "Главная", path: "/" }, { name: "Статьи", path: "/articles/" }, { name: p.title, path: `/articles/${p.slug}/` }]))} />
@@ -62,6 +71,17 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     <ul>{related.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}/`} className="block border-t border-border py-2 hover:text-brand">{s.title} →</Link></li>)}</ul>
                   </div>
                 )}
+                <div className="mt-8">
+                  <p className="label-mono mb-2 text-muted-foreground">База знаний</p>
+                  <ul>
+                    <li><Link href="/knowledge/" className="block border-t border-border py-2 hover:text-brand">Вся база знаний →</Link></li>
+                    <li><Link href="/tools/renovation-cost/" className="block border-t border-border py-2 hover:text-brand">Калькулятор ремонта →</Link></li>
+                    <li><Link href="/materials/" className="block border-t border-border py-2 hover:text-brand">Справочник материалов →</Link></li>
+                    <li><Link href="/compare/" className="block border-t border-border py-2 hover:text-brand">Сравнения решений →</Link></li>
+                    <li><Link href="/glossary/" className="block border-t border-border py-2 hover:text-brand">Глоссарий терминов →</Link></li>
+                    <li><Link href="/warranty/" className="block border-t border-border py-2 hover:text-brand">Договор и гарантия 2 года →</Link></li>
+                  </ul>
+                </div>
               </div>
             </aside>
             <article className="prose-site md:col-span-6 md:col-start-4">

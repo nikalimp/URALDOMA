@@ -151,6 +151,8 @@ export default function Home() {
                 <div className="mt-12 flex flex-wrap gap-4">
                   <Link href="/prices/#calculator" data-goal="calc" className={btnPrimary}>Посчитать квартиру <span aria-hidden="true">→</span></Link>
                   <Link href="/how-we-work/" className={btnOutline}>Как проходит ремонт</Link>
+                  <Link href="/warranty/" className={btnOutline}>Договор и гарантия</Link>
+                  <Link href="/knowledge/" className={btnOutline}>База знаний</Link>
                 </div>
               </div>
             </Grid>

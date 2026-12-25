@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { howWeWork as H } from "@/content/pages";
 import { stages } from "@/content/process";
 import { site } from "@/content/site";
@@ -60,6 +61,11 @@ export default function HowWeWork() {
                 <p className="text-small mt-3 text-earth">{r.text}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-small">
+            <Link href="/warranty/" className="underline underline-offset-4 hover:text-brand">Договор, приёмка и гарантия 2 года →</Link>
+            <Link href="/tools/acceptance-checklist/" className="underline underline-offset-4 hover:text-brand">Чеклист приёмки новостройки →</Link>
+            <Link href="/knowledge/" className="underline underline-offset-4 hover:text-brand">База знаний →</Link>
           </div>
         </Container>
       </Section>
