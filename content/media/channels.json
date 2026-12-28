@@ -230,6 +230,11 @@
   "bathroom-service-access-checklist": {
    "tg": "https://t.me/uraldomaekb/66",
    "max": "off"
+  },
+  "white-box-renovation-audit": {
+   "tg": "error",
+   "tg_error": "fetch failed",
+   "max": "off"
   }
  },
  "edit_failed": {},
