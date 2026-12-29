@@ -232,8 +232,12 @@
    "max": "off"
   },
   "white-box-renovation-audit": {
-   "tg": "error",
+   "tg": "https://t.me/uraldomaekb/68",
    "tg_error": "fetch failed",
+   "max": "off"
+  },
+  "eurokraab-ceiling-inspection": {
+   "tg": "https://t.me/uraldomaekb/67",
    "max": "off"
   }
  },
@@ -296,6 +300,8 @@
   "63": "94f3dc3dce23",
   "64": "2160b0b46572",
   "65": "dbb7388a0d7a",
-  "66": "5a87ecf4d423"
+  "66": "5a87ecf4d423",
+  "67": "0acf1c925718",
+  "68": "5abbfc52c823"
  }
 }
