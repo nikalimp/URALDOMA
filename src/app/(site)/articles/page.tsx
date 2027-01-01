@@ -26,6 +26,13 @@ export default function Articles() {
       <PageHead crumbs={[{ name: "Главная", path: "/" }, { name: "Статьи" }]} h1={<>Статьи о ремонте <em>квартир</em></>} answer={answer} />
       <Section className="pt-0 md:pt-0">
         <Container>
+          <nav aria-label="Разделы базы знаний" className="mb-12 flex flex-wrap gap-3 border-y border-border py-4 text-small">
+            <Link href="/knowledge/" className="rounded-pill border border-border px-4 py-2 hover:border-brand hover:text-brand">База знаний</Link>
+            <Link href="/materials/" className="rounded-pill border border-border px-4 py-2 hover:border-brand hover:text-brand">Материалы</Link>
+            <Link href="/tools/" className="rounded-pill border border-border px-4 py-2 hover:border-brand hover:text-brand">Калькуляторы</Link>
+            <Link href="/compare/" className="rounded-pill border border-border px-4 py-2 hover:border-brand hover:text-brand">Сравнения</Link>
+            <Link href="/glossary/" className="rounded-pill border border-border px-4 py-2 hover:border-brand hover:text-brand">Глоссарий</Link>
+          </nav>
           <ul className="grid grid-cols-1 gap-x-gutter gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
             {posts.map((p) => (
               <li key={p.slug}>

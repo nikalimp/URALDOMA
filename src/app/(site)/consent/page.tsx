@@ -10,6 +10,7 @@ export const metadata = pageMeta({
   title: "Согласие на обработку персональных данных — URALDOMA",
   description: "Текст согласия на обработку персональных данных, которое посетитель сайта uraldoma.ru даёт при отправке формы: какие данные, цели, срок и как отозвать.",
   path: "/consent/",
+  noindex: true,
 });
 
 export default function Consent() {

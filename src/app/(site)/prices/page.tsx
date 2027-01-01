@@ -89,6 +89,11 @@ export default function Prices() {
                 {P.notIncluded.map((x) => <li key={x} className="t-lead border-b border-border py-5">{x}</li>)}
               </ul>
               <p className="text-body mt-8">{paymentTerms}</p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-small">
+                <Link href="/warranty/" className="underline underline-offset-4 hover:text-brand">Условия договора и гарантия 2 года →</Link>
+                <Link href="/tools/payment-schedule/" className="underline underline-offset-4 hover:text-brand">Калькулятор оплаты 30/40/30 →</Link>
+                <Link href="/knowledge/" className="underline underline-offset-4 hover:text-brand">База знаний →</Link>
+              </div>
             </div>
           </Grid>
         </Container>

@@ -188,6 +188,12 @@ export default async function ComplexPage({ params }: { params: Promise<{ slug: 
                 ))}
               </ul>
               <Link href="/complexes/" className={`${linkArrow} mt-8`}>Все ЖК и посёлки на карте <span aria-hidden="true">→</span></Link>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-small text-muted-foreground">
+                <Link href="/warranty/" className="underline underline-offset-4 hover:text-brand">Договор и гарантия</Link>
+                <Link href="/tools/renovation-cost/" className="underline underline-offset-4 hover:text-brand">Калькулятор ремонта</Link>
+                <Link href="/tools/acceptance-checklist/" className="underline underline-offset-4 hover:text-brand">Чеклист приёмки</Link>
+                <Link href="/knowledge/" className="underline underline-offset-4 hover:text-brand">База знаний</Link>
+              </div>
             </div>
             {c.sources.length > 0 && (
               <div className="md:col-span-6 md:col-start-7">
