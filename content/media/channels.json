@@ -247,6 +247,10 @@
   "renovation-defect-notice": {
    "tg": "https://t.me/uraldomaekb/70",
    "max": "off"
+  },
+  "shower-drain-inspection": {
+   "tg": "https://t.me/uraldomaekb/71",
+   "max": "off"
   }
  },
  "edit_failed": {},
@@ -312,6 +316,7 @@
   "67": "0acf1c925718",
   "68": "5abbfc52c823",
   "69": "8e897843a5b7",
-  "70": "474474263959"
+  "70": "474474263959",
+  "71": "7e8667165529"
  }
 }
