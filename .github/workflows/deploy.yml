@@ -1,57 +1,12 @@
-# Выкладка uraldoma.ru — вызов общего сценария nikalimp/deploy-kit (стандарт «Публикация — стандарт»).
-# Порядок: SSH (rsync) → если не прошёл, FTP → если упали оба, сборка в артефакте site-build.
-# Перед выкладкой deploy-kit запускает npm run check: сайт с TODO или проваленной проверкой на прод не попадёт.
-# Значения with: повторяют publish.json. Секреты (Settings → Secrets and variables → Actions):
-#   FTP_HOST, FTP_USER, FTP_PASS, FTP_DIR = www/uraldoma.ru/ — обязательны: у REG.RU порт 22 закрыт для IP GitHub;
-#   SSH_KEY, SSH_HOST, SSH_USER, SITE_DIR — можно оставить: когда порт откроют, выкладка пойдёт по SSH сама
-#   (SITE_DIR для deploy-kit — абсолютный путь: /var/www/<логин>/data/www/uraldoma.ru/).
-#
-# Заявки: public/api/lead.php читает www/lead-config.php — уровнем выше папки сайта, выкладка его не трогает.
-# Файл кладётся один раз руками (файловый менеджер REG.RU → www/). Текст файла:
-#   TG_TOKEN=<токен бота> TG_CHATS=<id1,id2> MAIL_TO=<почта1,почта2> node scripts/lead-config.mjs > lead-config.php
-# Прежний workflow (SSH + запись lead-config.php) удалён 2026-10-22 после первой зелёной выкладки — история в git.
-name: Deploy
+name: Очередь публикаций
 on:
-  push:
-    branches: [main]
-    paths-ignore: ["specs/**", "*.md", "content/factory/**"]
   schedule:
-    - cron: "11 4 * * 1-5"   # очередь контент-завода: Пн–Пт 11:11 по Бангкоку
+    - cron: "11 4 * * 1-5"
   workflow_dispatch: {}
-concurrency: { group: deploy, cancel-in-progress: false }
+concurrency: { group: queue, cancel-in-progress: false }
 jobs:
-  # Очередь: статья дня из плана (ready, дата ≤ сегодня) → блог. Пишет её субботняя задача «Неделя — все проекты».
   queue:
-    permissions: { contents: write }
+    permissions: { contents: write, pull-requests: write, actions: write }
     uses: nikalimp/deploy-kit/.github/workflows/queue.yml@main
     with:
       config: content/factory/content.config.json
-  site:
-    needs: queue
-    if: github.event_name != 'schedule' || needs.queue.outputs.published == 'true'
-    # без этой строки запуск падает со startup_failure: сценарий коммитит медиа обратно в репозиторий
-    permissions: { contents: write }
-    uses: nikalimp/deploy-kit/.github/workflows/site.yml@main
-    with:
-      ref: main  # выкладывать main вместе с коммитом очереди
-      adapter: ssh-ftp
-      site_dir: "."
-      out_dir: out
-      app_path: ""
-      rsync_exclude: ""           # файлов, живущих только на сервере, внутри www/uraldoma.ru/ нет
-      target: prod
-      url: https://uraldoma.ru
-    # SITE_URL comes from publish.json. Inheriting its old secret masks the public URL output.
-    secrets:
-      SSH_KEY: ${{ secrets.SSH_KEY }}
-      SSH_HOST: ${{ secrets.SSH_HOST }}
-      SSH_USER: ${{ secrets.SSH_USER }}
-      SITE_DIR: ${{ secrets.SITE_DIR }}
-      FTP_HOST: ${{ secrets.FTP_HOST }}
-      FTP_USER: ${{ secrets.FTP_USER }}
-      FTP_PASS: ${{ secrets.FTP_PASS }}
-      FTP_DIR: ${{ secrets.FTP_DIR }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      NOTIFY_BOT_TOKEN: ${{ secrets.NOTIFY_BOT_TOKEN }}
-      NOTIFY_CHAT_ID: ${{ secrets.NOTIFY_CHAT_ID }}
