@@ -1,18 +1,28 @@
 # PR агента: проверка → автослияние → выкладка (deploy-kit pr.yml + site.yml). Стандарт — «Публикация — стандарт» §4.
 # Ветка claude/* с зелёным check сливается сама и сразу выкладывается этим же запуском:
 # слияние токеном GITHUB_TOKEN не запускает deploy.yml. Метка needs-nik или правка .github/ и publish.json — ждёт Ника.
-# Значения with: у job deploy — те же, что в deploy.yml (паспорт publish.json).
+# Выкладывается ровно проверенный экспорт: ref — коммит слияния, checked_head — проверенный коммит PR, без повторной сборки.
+# Очередь запускает этот же сценарий вручную с номером PR (queue_pr): SHA и ветку определяет и проверяет deploy-kit.
+# Откат — только PR с git revert. Остальные значения with: у job deploy — из паспорта publish.json.
 name: PR
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
-concurrency: { group: "pr-${{ github.event.pull_request.number }}", cancel-in-progress: true }
+  workflow_dispatch:
+    inputs:
+      queue_pr:
+        description: "Номер PR из очереди"
+        required: true
+        type: string
+concurrency: { group: "pr-${{ github.event.pull_request.number || inputs.queue_pr }}", cancel-in-progress: true }
 jobs:
   pr:
     permissions: { contents: write, pull-requests: write }
     uses: nikalimp/deploy-kit/.github/workflows/pr.yml@main
     with:
       site_dir: "."
+      checked_prod_url: https://uraldoma.ru
+      check_command: npm run check
   deploy:
     needs: pr
     if: needs.pr.outputs.merged == 'true'
@@ -20,7 +30,9 @@ jobs:
     permissions: { contents: write }
     uses: nikalimp/deploy-kit/.github/workflows/site.yml@main
     with:
-      ref: main
+      ref: ${{ needs.pr.outputs.merge_sha }}
+      checked_head: ${{ needs.pr.outputs.head_sha }}
+      checked_prod_url: https://uraldoma.ru
       adapter: ssh-ftp
       site_dir: "."
       out_dir: out
